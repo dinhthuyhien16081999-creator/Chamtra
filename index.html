@@ -315,7 +315,6 @@ footer img{width:64px;background:#fffdf9;padding:6px;border-radius:6px}
 <footer class="band" id="lien-he"><div class="wrap">
   <div style="display:flex;gap:14px;align-items:center"><img src="logo.png" alt="Logo Châm Trà"><div><b style="font-family:'Playfair Display',serif;font-size:22px;color:#fff">Châm Trà</b><br>Hotline / Zalo:<br>Trang Nguyễn <a href="tel:0969371022">0969371022</a><br>Thúy Hiền <a href="tel:0377518082">0377518082</a></div></div>
   <div class="row2" style="margin:0"><a class="btn gold" href="https://zalo.me/0969371022">Zalo Trang Nguyễn</a><a class="btn gold" href="https://zalo.me/0377518082">Zalo Thúy Hiền</a></div>
-  <div class="demo" style="flex-basis:100%">Bản demo xem trước.</div>
 </div></footer>
 
 <button class="music" id="music" aria-pressed="false" aria-label="Bật tắt nhạc nền"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 18.5a3 3 0 1 1-2-2.83V5l12-2v12.5a3 3 0 1 1-2-2.83V7.3L9 8.6z"/></svg><span id="mlabel">Bật nhạc</span><span class="eq"><i></i><i></i><i></i></span></button>
@@ -324,12 +323,6 @@ footer img{width:64px;background:#fffdf9;padding:6px;border-radius:6px}
 <script>
 {
 const C=[
- {id:'hong-nhan',tab:'Hồng Nhan · Thanh Tâm',name:'Hồng Nhan · Thanh Tâm',tag:'Hộp nam châm 20 zip',
-  imgs:[['hn-mix','Hộp mix với zip vàng Thanh Tâm và zip đỏ Hồng Nhan'],['hn-red','Hộp Hồng Nhan màu đỏ cam với zip đỏ'],['hn-banner','Giới thiệu Hồng Nhan và Thanh Tâm']],
-  desc:'Hộp nam châm đỏ cam xếp 20 zip trà: zip đỏ là Hồng Nhan, zip vàng là Thanh Tâm, hoặc kết hợp cả hai.',
-  en:'Ha Giang ancient snow shan black tea with wild orchids · Moc Chau oolong tea',
-  spec:['Hộp nam châm đỏ cam','Zip đỏ: Hồng Nhan','Zip vàng: Thanh Tâm','20 zip / hộp'],
-  opts:[['Hồng Nhan','Hồng trà ướp lan rừng · 20 zip × 10g',1090000],['Thanh Tâm','Ô long Thanh Tâm · 20 zip × 8g',790000],['Set mix Hồng Nhan + Thanh Tâm','20 zip',990000],['Hồng Nhan lẻ','1 zip 10g',50000],['Thanh Tâm lẻ','1 zip 8g',35000]]},
  {id:'tra-quyt',tab:'Trà Quýt',name:'Hộp Trà Quýt',tag:'Hồng trà quýt Hà Giang',
   imgs:[['q-case','Hộp da cam có quai xách và hũ sứ Hồng Trà Quýt'],['q-jar','Hũ sứ cam vẽ cành quýt, chữ Hồng Trà Quýt'],['q-fruit','Quả quýt nhồi hồng trà và quả bọc giấy đóng dấu'],['q-many','Những quả trà quýt bọc giấy trắng in dấu đỏ Châm Trà'],['q-open','Hộp da mở cùng hũ sứ và trà quýt'],['q-set','Bộ quà Trà Quýt đầy đủ']],
   desc:'Hồng trà Hà Giang trong vỏ quýt. Mỗi quả được bọc giấy trắng in dấu son Châm Trà, xếp trong hũ sứ cam, đặt trong hộp da cam có quai xách.',
@@ -349,7 +342,13 @@ const C=[
   imgs:[['sen-ribbon','Hộp gỗ nắp xanh hoa sen thắt nơ'],['sen-flower','Hộp sen mở với 6 bông sen sấy thăng hoa'],['sen-pack','Hộp sen với hai gói trà 100g và thẻ hướng dẫn'],['sen-tie','Thắt nơ hộp sen']],
   desc:'Hộp gỗ 20×20 cm, nắp xanh chạm hoa sen trắng, thắt nơ và kèm túi xách. Bên trong có thẻ hướng dẫn pha trà.',
   spec:['Hộp thắt nơ + túi xách','Kèm hướng dẫn sử dụng'],
-  opts:[['Hồng trà + Diệp trà Sùng Đô','2 gói × 100g',460000],['Hồng trà + Diệp trà Suối Giàng','2 gói × 100g',580000],['Diệp trà chốt đỉnh + Hồng trà Hà Giang','',770000],['Diệp trà Hà Giang ướp sen sấy thăng hoa','6 bông',920000],['Trà Tân Cương ướp sen sấy thăng hoa','6 bông',710000]]}
+  opts:[['Hồng trà + Diệp trà Sùng Đô','2 gói × 100g',460000],['Hồng trà + Diệp trà Suối Giàng','2 gói × 100g',580000],['Diệp trà chốt đỉnh + Hồng trà Hà Giang','',770000],['Diệp trà Hà Giang ướp sen sấy thăng hoa','6 bông',920000],['Trà Tân Cương ướp sen sấy thăng hoa','6 bông',710000]]},
+ {id:'hong-nhan',tab:'Hồng Nhan · Thanh Tâm',name:'Hồng Nhan · Thanh Tâm',tag:'Hộp nam châm 20 zip',
+  imgs:[['hn-mix','Hộp mix với zip vàng Thanh Tâm và zip đỏ Hồng Nhan'],['hn-red','Hộp Hồng Nhan màu đỏ cam với zip đỏ'],['hn-banner','Giới thiệu Hồng Nhan và Thanh Tâm']],
+  desc:'Hộp nam châm đỏ cam xếp 20 zip trà: zip đỏ là Hồng Nhan, zip vàng là Thanh Tâm, hoặc kết hợp cả hai.',
+  en:'Ha Giang ancient snow shan black tea with wild orchids · Moc Chau oolong tea',
+  spec:['Hộp nam châm đỏ cam','Zip đỏ: Hồng Nhan','Zip vàng: Thanh Tâm','20 zip / hộp'],
+  opts:[['Hồng Nhan','Hồng trà ướp lan rừng · 20 zip × 10g',1090000],['Thanh Tâm','Ô long Thanh Tâm · 20 zip × 8g',790000],['Set mix Hồng Nhan + Thanh Tâm','20 zip',990000],['Hồng Nhan lẻ','1 zip 10g',50000],['Thanh Tâm lẻ','1 zip 8g',35000]]}
 ];
 /* Các loại trà, nhóm theo dòng trà */
 const T=[
