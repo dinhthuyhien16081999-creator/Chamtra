@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Châm Trà – Hộp quà trà</title>
+<meta name="claude:search" content="Website trưng bày sản phẩm của thương hiệu trà Châm Trà: dịch vụ thiết kế quà tặng, khắc chữ, in logo, ảnh, chữ viết tay, giới thiệu các loại trà và bộ sưu tập hộp quà kèm bảng giá. Có cảnh bàn trà vẽ tay với khói bốc nhẹ, nhạc nền bật tắt được và hiệu ứng lá trà rơi. Tông đỏ son và vàng, logo con dấu vuông, giống một trang catalog quà Tết.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Be+Vietnam+Pro:wght@400;500;600&display=swap&subset=vietnamese" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffdf9,#160a0a);--ink:light-dark(#2a1512,#f3e8df);--mute:light-dark(#6d5650,#c4ada4);
+--red:#9e1b22;--deep:#5e0f14;--gold:#d6a84b;--gold2:light-dark(#9a6f1c,#e2bb68);--rt:light-dark(#9e1b22,#f0a9a0);
+--card:light-dark(#fff,#241212);--line:light-dark(#ecdcd2,#3d2220);--soft:light-dark(#f7ede4,#1f1010)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.1;margin:0;font-weight:600}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:0;background:var(--red);color:#fff;font-weight:600;text-decoration:none}
+.btn.gold{background:var(--gold);color:#3a1a05}
+.btn.ghost{background:transparent;border:1.5px solid currentColor}
+.sec-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px;margin-bottom:28px}
+.sec-h h2{font-size:clamp(32px,4.4vw,48px)}
+.sec-h p{margin:0;color:var(--mute);max-width:36em}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:none}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Playfair Display",serif;font-size:20px;font-weight:700;color:var(--rt)}
+.brand img{width:42px}
+nav{display:flex;gap:22px;margin-left:auto;font-size:15px}
+nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--rt)}
+.hcta{flex:none}
+@media(max-width:860px){nav{display:none}.hcta{margin-left:auto}}
+
+/* hero */
+.hero{background:radial-gradient(ellipse at 75% 40%,#b0262c,var(--deep) 70%);color:#fbeee4}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(38px,5.6vw,62px);color:#fff}
+.hero p{font-size:17px;max-width:34em;color:#f3d9c9}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.hero .ph{position:relative;aspect-ratio:1/1;border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -20px #000a}
+.hero .ph img{width:100%;height:100%;object-fit:cover}
+.hero .ph .seal{position:absolute;left:16px;bottom:16px;background:#fffdf9;padding:10px;border-radius:8px;width:84px;height:auto}
+.facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:28px;font-size:14px;color:#f0cdb9}
+.facts span::before{content:"";display:inline-block;width:7px;height:7px;background:var(--gold);transform:rotate(45deg);margin-right:9px;vertical-align:2px}
+@media(max-width:800px){.hero .wrap{grid-template-columns:1fr}.hero .ph{aspect-ratio:4/3}}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,28px)}
+.svc article{position:relative;border-radius:20px;overflow:hidden;min-height:360px;display:flex;align-items:flex-end;color:#fff;background:#3a0d10}
+.svc article img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.svc article::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 25%,#2a070acc 70%,#2a070af2)}
+.svc .tx{position:relative;z-index:1;padding:clamp(20px,3vw,32px)}
+.svc h3{font-size:clamp(26px,3vw,34px);margin-bottom:8px}
+.svc p{margin:0 0 12px;color:#f5e0d4;max-width:30em}
+.svc ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.svc li{font-size:13px;padding:4px 11px;border-radius:99px;background:#ffffff1f;border:1px solid #ffffff38}
+@media(max-width:760px){.svc{grid-template-columns:1fr}.svc article{min-height:320px}}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:clamp(28px,4vw,48px);border-top:2px solid var(--gold)}
+.steps div{padding:18px 18px 0 0}
+.steps b{display:block;font-family:"Playfair Display",serif;font-size:20px;color:var(--rt);margin-bottom:4px}
+.steps span{color:var(--mute);font-size:15px}
+@media(max-width:760px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* needs */
+.needs{background:var(--soft)}
+.ngrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.ngrid div{background:var(--card);padding:22px 18px}
+.ngrid b{display:block;font-family:"Playfair Display",serif;font-size:20px;color:var(--rt);margin-bottom:6px;font-weight:600;line-height:1.2}
+.ngrid span{color:var(--mute);font-size:15px}
+@media(max-width:900px){.ngrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* teas */
+.teas{background:#1f3a24;color:#eef3e6}
+.teas .sec-h p{color:#c9d8bd}
+.tgrp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,22px)}
+.tgrp article{background:#ffffff0d;border:1px solid #ffffff22;border-radius:16px;padding:22px}
+.tgrp h3{font-size:28px;color:#fff}
+.tgrp .k{font-size:14px;color:#d8c58f;margin:4px 0 12px}
+.tgrp ul{list-style:none;padding:0;margin:0}
+.tgrp li{padding:8px 0;border-top:1px solid #ffffff1a;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.tgrp li small{color:#aebfa2;font-size:13px}
+@media(max-width:900px){.tgrp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.tgrp{grid-template-columns:1fr}}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,2vw,22px);margin-bottom:clamp(14px,2vw,22px)}
+.feat div{border-radius:16px;padding:22px;background:#7a1218;color:#fbe9df}
+.feat div:last-child{background:#b98a2c;color:#2b1704}
+.feat h3{font-size:30px}.feat i{display:block;font-size:14px;opacity:.85;margin:2px 0 10px;font-style:italic}
+.feat p{margin:0}
+@media(max-width:700px){.feat{grid-template-columns:1fr}}
+
+/* collections */
+.chips{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
+.chips button{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.chips button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.col{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);padding-block:clamp(32px,4vw,56px);border-top:1px solid var(--line)}
+.col.first{border-top:0}
+.col.flip .gal{order:2}
+@media(max-width:860px){.col{grid-template-columns:1fr}.col.flip .gal{order:0}}
+.gal .main{aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:var(--soft)}
+.gal .main img{width:100%;height:100%;object-fit:cover}
+.thumbs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:10px;padding-bottom:4px}
+.thumbs button{flex:none;width:76px;height:76px;padding:0;border-radius:10px;overflow:hidden;border:2px solid transparent;background:none;scroll-snap-align:start}
+.thumbs button[aria-current=true]{border-color:var(--red)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.info .tag{display:inline-block;font-size:13px;color:var(--gold2);font-weight:600;margin-bottom:8px}
+.info h3{font-size:clamp(28px,3.4vw,40px);color:var(--rt)}
+.info .en{font-style:italic;color:var(--mute);font-size:15px;margin-top:4px}
+.info p{margin:14px 0}
+.spec{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px;padding:0;list-style:none}
+.spec li{font-size:14px;background:var(--soft);border:1px solid var(--line);padding:5px 12px;border-radius:8px}
+.opts{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.opt{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:11px 16px;border-top:1px solid var(--line)}
+.opt:first-child{border-top:0}
+.opt .n{font-weight:500}.opt .n small{display:block;color:var(--mute);font-weight:400;font-size:13px}
+.opt .p{font-weight:600;color:var(--rt);white-space:nowrap;font-variant-numeric:tabular-nums}
+.opts.long{max-height:430px;overflow-y:auto}
+.note{font-size:13px;color:var(--mute);margin-top:8px}
+.custom{margin-top:12px;font-size:14px;padding:10px 14px;border-radius:10px;background:var(--soft);border:1px dashed var(--gold2)}
+.custom a{color:var(--gold2);font-weight:600}
+
+/* order + biz */
+.terms{background:var(--deep);color:#f6e3d6}
+.terms h2{color:#fff}
+.biz{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:center}
+.biz img{border-radius:16px;aspect-ratio:1;object-fit:cover}
+.biz ul{padding-left:20px}.biz li{margin:6px 0}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2px;margin-top:28px;background:#ffffff22;border-radius:14px;overflow:hidden}
+.tgrid div{background:var(--deep);padding:20px}
+.tgrid b{display:block;font-family:"Playfair Display",serif;font-size:21px;color:var(--gold);margin-bottom:6px;font-weight:600}
+@media(max-width:760px){.biz{grid-template-columns:1fr}.biz img{max-width:320px}}
+.row2{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+
+footer{background:#2a0b0d;color:#e7cfc2;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
+footer img{width:64px;background:#fffdf9;padding:6px;border-radius:6px}
+.demo{font-size:13px;color:#c9a89b}
+
+/* music + leaves */
+.scene{position:relative;background:#3b1210;overflow:hidden}
+.scene svg{display:block;width:100%;height:clamp(320px,46vw,560px)}
+.scene-tx{position:absolute;left:max(5vw,16px);top:clamp(20px,5vw,56px);max-width:min(440px,60%);color:#fbeee4}
+.scene-tx h2{font-size:clamp(28px,4vw,48px);color:#fff}
+.scene-tx p{margin:8px 0 0;color:#f0d3c2}
+.stm path{animation:rise 4.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%;opacity:0}
+@keyframes rise{0%{opacity:0;transform:translateY(20px) scaleX(.8)}30%{opacity:.85}100%{opacity:0;transform:translateY(-60px) scaleX(1.25)}}
+@media(max-width:600px){.scene-tx{position:static;padding:24px 16px 0;max-width:none}}
+@media(prefers-reduced-motion:reduce){.stm path{animation:none;opacity:.5}}
+#leaves{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:15}
+.music{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:30;display:flex;align-items:center;gap:8px;min-height:48px;padding:0 16px 0 12px;border-radius:999px;border:0;background:#2a0b0d;color:#fbe9df;box-shadow:0 8px 24px #0005;font-size:14px}
+.music svg{width:22px;height:22px}
+.music .eq{display:flex;gap:2px;align-items:flex-end;height:14px}
+.music .eq i{width:3px;background:var(--gold);height:4px;border-radius:2px}
+.music.on .eq i{animation:eq 1s ease-in-out infinite alternate}
+.music.on .eq i:nth-child(2){animation-delay:.3s}.music.on .eq i:nth-child(3){animation-delay:.6s}
+@keyframes eq{to{height:14px}}
+.hint{position:fixed;right:16px;bottom:74px;z-index:30;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:8px 12px;border-radius:10px;font-size:13px;box-shadow:0 6px 18px #0003;transition:opacity .4s}
+.hint.off{opacity:0;pointer-events:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.music.on .eq i{animation:none;height:10px}.hint{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="leaves" aria-hidden="true"></canvas>
+<header><div class="wrap">
+  <a class="brand" href="#top"><img src="img/logo.png" alt="Logo Châm Trà">Châm Trà</a>
+  <nav><a href="#dich-vu">Quà theo ý bạn</a><a href="#cac-loai-tra">Các loại trà</a><a href="#san-pham">Bộ sưu tập</a><a href="#doanh-nghiep">Doanh nghiệp</a></nav>
+  <a class="btn hcta" href="#lien-he">Liên hệ</a>
+</div></header>
+
+<section class="band hero" id="top"><div class="wrap">
+  <div>
+    <h1>Món quà trà mang dấu ấn của riêng bạn</h1>
+    <p>Châm Trà thiết kế hộp quà theo ý bạn: chọn kiểu hộp, chọn loại trà, khắc tên, in logo, in ảnh hay chữ viết tay. Trà từ Hà Giang, Suối Giàng, Mộc Châu, Tân Cương, để biếu Tết, tri ân thầy cô, đối tác và khách hàng.</p>
+    <div class="cta"><a class="btn gold" href="#dich-vu">Xem cách thiết kế quà</a><a class="btn ghost" href="#san-pham">Bộ sưu tập</a></div>
+    <div class="facts"><span>Đa dạng loại trà và kiểu hộp quà</span><span>Xuất hóa đơn VAT cho doanh nghiệp</span></div>
+  </div>
+  <div class="ph"><img src="img/q-set.jpg" alt="Hộp Trà Quýt: hộp da cam có quai xách, hũ sứ cam và quả quýt bọc giấy đóng dấu Châm Trà"><img class="seal" src="img/logo.png" alt=""></div>
+</div></section>
+
+<section class="band" id="dich-vu"><div class="wrap">
+  <div class="sec-h"><h2>Quà theo ý bạn</h2><p>Mọi sản phẩm của Châm Trà đều có thể thay đổi theo yêu cầu, từ lớp hộp bên ngoài đến loại trà bên trong.</p></div>
+  <div class="svc">
+    <article><img src="img/sen-ribbon.jpg" alt="Hộp gỗ nắp sen thắt nơ" loading="lazy"><div class="tx"><h3>Thiết kế quà tặng</h3><p>Lên set quà theo ngân sách và dịp tặng của bạn, chọn kiểu hộp phù hợp.</p><ul><li>Hộp gỗ</li><li>Hộp giấy</li><li>Hộp sơn mài</li><li>Hũ sứ</li><li>Hũ thiếc</li><li>Túi mây</li></ul></div></article>
+    <article><img src="img/custom-jar.jpg" alt="Hũ sứ in chữ Tri ân Thầy Cô" loading="lazy"><div class="tx"><h3>Khắc chữ, in ấn</h3><p>Khắc tên người nhận, lời chúc; in hình ảnh và chữ viết tay của bạn lên hộp, hũ.</p><ul><li>Khắc tên</li><li>Lời chúc</li><li>In ảnh</li><li>Chữ viết tay</li></ul></div></article>
+    <article><img src="img/vm-open.jpg" alt="Hũ sứ Vân Mây mở nắp đựng trà" loading="lazy"><div class="tx"><h3>Chọn loại trà</h3><p>Đổi loại trà trong bất kỳ hộp nào theo khẩu vị người nhận, từ hồng trà, bạch trà đến ô long.</p><ul><li>Hồng trà</li><li>Diệp trà</li><li>Bạch trà</li><li>Ô long</li><li>Phổ nhĩ</li><li>Trà ướp sen</li></ul></div></article>
+    <article><img src="img/stamp.jpg" alt="Con dấu Châm Trà đóng trên giấy" loading="lazy"><div class="tx"><h3>Dấu ấn doanh nghiệp</h3><p>In logo, tên công ty và thông điệp thương hiệu lên quà tặng đối tác, khách hàng, nhân viên.</p><ul><li>Logo</li><li>Tên công ty</li><li>Thông điệp</li><li>Hóa đơn VAT</li></ul></div></article>
+  </div>
+  <div class="steps">
+    <div><b>Chọn hộp</b><span>Từ bộ sưu tập hoặc kiểu hộp bạn muốn</span></div>
+    <div><b>Chọn trà</b><span>Theo khẩu vị người nhận</span></div>
+    <div><b>Cá nhân hóa</b><span>Khắc tên, in logo, ảnh, chữ viết tay</span></div>
+    <div><b>Nhận quà</b><span>Đặt trước ít nhất 1 ngày tùy số lượng</span></div>
+  </div>
+</div></section>
+
+<section class="band needs"><div class="wrap">
+  <div class="sec-h"><h2>Nhiều mức giá, nhiều nhu cầu</h2><p>Từ trà dùng hàng ngày đến quà biếu cao cấp.</p></div>
+  <div class="ngrid">
+    <div><b>Dùng hàng ngày</b><span>Tính theo lạng, tùy loại trà</span></div>
+    <div><b>Trà tráp cưới hỏi</b><span>Đóng hũ thiếc</span></div>
+    <div><b>Quà tầm trung</b><span>Hộp gỗ, hộp giấy</span></div>
+    <div><b>Quà cao cấp</b><span>Hộp sơn mài</span></div>
+    <div><b>Set theo ngân sách</b><span>In ấn theo yêu cầu</span></div>
+  </div>
+</div></section>
+
+<section class="scene" aria-label="Bàn trà">
+ <svg viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Bàn trà gỗ với ấm trà, ba chén trà nóng bốc khói và khay trà khô">
+  <defs>
+   <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b1210"/><stop offset="1" stop-color="#5a1c16"/></linearGradient>
+   <radialGradient id="glow" cx=".72" cy=".25" r=".55"><stop offset="0" stop-color="#f3c98a" stop-opacity=".55"/><stop offset="1" stop-color="#f3c98a" stop-opacity="0"/></radialGradient>
+   <linearGradient id="top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5a34"/><stop offset="1" stop-color="#5e3a1f"/></linearGradient>
+   <linearGradient id="clay" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9b4a2a"/><stop offset="1" stop-color="#4e1f10"/></linearGradient>
+   <linearGradient id="por" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fffaf2"/><stop offset="1" stop-color="#d9cfc2"/></linearGradient>
+   <radialGradient id="tea" cx=".4" cy=".4" r=".7"><stop offset="0" stop-color="#e0902e"/><stop offset="1" stop-color="#9a4a12"/></radialGradient>
+   <linearGradient id="steam" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<symbol id="cupS" overflow="visible">  <g id="cup"><ellipse cx="0" cy="44" rx="48" ry="9" fill="#1e0b05" opacity=".4"/>
+   <path d="M-44 0h88c-4 30-20 44-44 44s-40-14-44-44z" fill="url(#por)"/>
+   <path d="M-44 0c4 28 20 42 44 44-30-6-38-22-40-44z" fill="#fff" opacity=".7"/>
+   <ellipse cx="0" cy="0" rx="44" ry="10" fill="#efe6da"/><ellipse cx="0" cy="1" rx="38" ry="7.5" fill="url(#tea)"/>
+   <path d="M-10 37h20" stroke="#9e1b22" stroke-width="2.5"/></g>
+</symbol>
+  </defs>
+  <rect width="1200" height="560" fill="url(#wall)"/>
+  <!-- window with lattice -->
+  <g opacity=".9"><rect x="760" y="40" width="300" height="230" rx="6" fill="#f1cf98" opacity=".35"/>
+   <path d="M760 117h300M760 194h300M860 40v230M960 40v230" stroke="#3b1210" stroke-width="10"/>
+   <rect x="760" y="40" width="300" height="230" rx="6" fill="none" stroke="#2a0b0a" stroke-width="14"/></g>
+  <rect width="1200" height="560" fill="url(#glow)"/>
+  <!-- plant -->
+  <g transform="translate(905 65) scale(.8)"><ellipse cx="190" cy="300" rx="50" ry="10" fill="#2a0b0a" opacity=".5"/>
+   <path d="M160 250h60l-8 50h-44z" fill="#6b3a24"/><path d="M160 250h60l-2 10h-56z" fill="#8a5034"/>
+   <path d="M190 250C185 200 150 170 120 160M190 250c5-60 40-90 75-95M190 250c0-50-5-90 5-120" stroke="#3d2a14" stroke-width="5" fill="none"/>
+   <g fill="#5f8a36"><ellipse cx="120" cy="155" rx="34" ry="16"/><ellipse cx="268" cy="150" rx="38" ry="17"/><ellipse cx="196" cy="125" rx="32" ry="15"/><ellipse cx="150" cy="190" rx="22" ry="10"/></g>
+   <g fill="#7ea44b"><ellipse cx="112" cy="150" rx="18" ry="8"/><ellipse cx="260" cy="144" rx="20" ry="8"/><ellipse cx="190" cy="120" rx="16" ry="7"/></g></g>
+  <!-- table -->
+  <path d="M0 330 L1200 300 L1200 560 L0 560Z" fill="url(#top)"/>
+  <path d="M0 330 L1200 300" stroke="#b07c4e" stroke-width="3" opacity=".7"/>
+  <g stroke="#4a2c16" stroke-width="2" opacity=".35" fill="none"><path d="M0 380C300 372 700 360 1200 352"/><path d="M0 440C400 430 800 420 1200 412"/><path d="M0 500C350 492 750 482 1200 474"/></g>
+  <!-- tea tray with dry leaves -->
+  <g transform="translate(880 430)"><ellipse rx="150" ry="34" fill="#2a160a" opacity=".45" transform="translate(6 14)"/>
+   <ellipse rx="150" ry="34" fill="#a8763f"/><ellipse rx="134" ry="26" fill="#8a5c2e"/>
+   <g fill="#5b6b28"><path d="M-80 -4c20-12 40-8 46 0-14 8-32 10-46 0z"/><path d="M-30 6c18-14 40-10 44-2-12 10-32 12-44 2z"/><path d="M20 -8c20-10 38-4 42 4-16 6-30 6-42-4z"/><path d="M60 8c14-10 32-8 36 0-12 6-26 8-36 0z"/><path d="M-60 12c14-8 30-6 32 2-10 6-24 6-32-2z"/></g>
+   <g fill="#3f4c1a"><path d="M-10 -10c12-8 24-6 28 0-10 4-20 6-28 0z"/><path d="M40 14c10-6 22-4 24 2-8 4-18 4-24-2z"/></g></g>
+  <!-- teapot -->
+  <g transform="translate(470 300)">
+   <ellipse cx="10" cy="150" rx="150" ry="22" fill="#1e0b05" opacity=".45"/>
+   <path d="M120 70c60-20 70 60 20 80" fill="none" stroke="#5a2412" stroke-width="18" stroke-linecap="round"/>
+   <path d="M-110 85c-50-10-80-55-95-80l18-6c18 24 40 50 80 58z" fill="#6e2d16"/>
+   <path d="M-205 5l18-6 6 8-18 6z" fill="#4e1f10"/>
+   <ellipse cx="0" cy="95" rx="130" ry="62" fill="url(#clay)"/>
+   <path d="M-120 95a130 62 0 0 0 240 0" fill="#3d1709" opacity=".45"/>
+   <ellipse cx="-50" cy="72" rx="45" ry="16" fill="#e5a07a" opacity=".35"/>
+   <ellipse cx="0" cy="40" rx="62" ry="12" fill="#5a2412"/>
+   <path d="M-52 40c0-24 104-24 104 0" fill="#7c3519"/>
+   <ellipse cx="0" cy="20" rx="12" ry="8" fill="#5a2412"/><ellipse cx="-3" cy="17" rx="5" ry="3" fill="#c07a55" opacity=".6"/>
+  </g>
+  <!-- cups -->
+  <use href="#cupS" transform="translate(700 420)"/>
+  <use href="#cupS" transform="translate(300 450) scale(1.05)"/>
+  <use href="#cupS" transform="translate(150 410) scale(.9)"/>
+  <!-- steam -->
+  <g fill="none" stroke="url(#steam)" stroke-linecap="round" class="stm">
+   <path d="M282 300c-16 30 16 50 0 80s16 50 0 70" stroke-width="7"/>
+   <path d="M700 270c-14 30 14 50 0 80s14 50 0 70" stroke-width="7" style="animation-delay:-1.4s"/>
+   <path d="M150 270c-12 28 12 46 0 74s12 46 0 66" stroke-width="6" style="animation-delay:-2.6s"/>
+   <path d="M266 305c-10 26 10 44 0 70" stroke-width="4" style="animation-delay:-.7s"/>
+   <path d="M468 230c-12 24 12 40 0 60s12 20 0 30" stroke-width="6" style="animation-delay:-1s"/>
+   <path d="M258 240c-10 22 10 36 0 56" stroke-width="5" style="animation-delay:-3s"/>
+   <path d="M286 250c-18 26 14 44 -4 70s14 40 0 60" stroke-width="7" style="animation-delay:-2s"/>
+  </g>
+ </svg>
+ <div class="scene-tx"><h2>Mời bạn một chén trà</h2><p>Châm Trà: trà ngon cho bàn trà nhà bạn và cho những món quà ý nghĩa.</p></div>
+</section>
+
+<section class="band teas" id="cac-loai-tra"><div class="wrap">
+  <div class="sec-h"><h2 style="color:#fff">Các loại trà</h2><p>Trà Châm Trà đang có, chọn được cho mọi hộp quà.</p></div>
+  <div class="tgrp" id="tgrp"></div>
+  <div class="feat" style="margin:clamp(14px,2vw,22px) 0 0">
+    <div><h3>Hồng Nhan</h3><i>Hồng trà ướp lan rừng</i><p>Hồng trà shan tuyết cổ thụ Hà Giang ướp với lan rừng, hương hoa thanh nhã, vị trà ngọt dịu. Trà giúp ôn ấm cơ thể, dưỡng khí huyết và dưỡng nhan.</p></div>
+    <div><h3>Thanh Tâm</h3><i>Ô long Mộc Châu</i><p>Trà Ô Long Mộc Châu mang hương vị thanh khiết, hương thơm tinh tế và hậu vị êm ngọt. Trà giúp thanh nhiệt, điều hòa thân thể và thư thái tinh thần.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="san-pham"><div class="wrap">
+  <div class="sec-h"><h2>Bộ sưu tập</h2><p>Giá chưa gồm VAT và phí vận chuyển. Mọi hộp đều có thể đổi trà và cá nhân hóa.</p></div>
+  <div class="chips" id="chips" role="group" aria-label="Lọc bộ sưu tập"></div>
+  <div id="cols"></div>
+</div></section>
+
+<section class="band terms" id="doanh-nghiep"><div class="wrap">
+  <div class="biz">
+    <img src="img/stamp.jpg" alt="Con dấu logo Châm Trà đóng trên giấy" loading="lazy">
+    <div>
+      <h2 style="font-size:clamp(32px,4.4vw,48px)">Quà tặng doanh nghiệp</h2>
+      <p>Châm Trà nhận đơn quà Tết, quà tri ân đối tác và khách hàng số lượng lớn.</p>
+      <ul>
+        <li>In logo, tên công ty, hình ảnh hoặc chữ viết tay lên quà</li>
+        <li>Tư vấn set quà theo ngân sách</li>
+        <li>Xuất hóa đơn VAT đầy đủ</li>
+        <li>Ký hợp đồng, thanh toán theo đợt cho đơn trên 10 hộp</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<footer class="band" id="lien-he"><div class="wrap">
+  <div style="display:flex;gap:14px;align-items:center"><img src="img/logo.png" alt="Logo Châm Trà"><div><b style="font-family:'Playfair Display',serif;font-size:22px;color:#fff">Châm Trà</b><br>Hotline / Zalo:<br>Trang Nguyễn <a href="tel:0969371022">0969371022</a><br>Thúy Hiền <a href="tel:0377518082">0377518082</a></div></div>
+  <div class="row2" style="margin:0"><a class="btn gold" href="https://zalo.me/0969371022">Zalo Trang Nguyễn</a><a class="btn gold" href="https://zalo.me/0377518082">Zalo Thúy Hiền</a></div>
+  <div class="demo" style="flex-basis:100%">Bản demo xem trước.</div>
+</div></footer>
+
+<button class="music" id="music" aria-pressed="false" aria-label="Bật tắt nhạc nền"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 18.5a3 3 0 1 1-2-2.83V5l12-2v12.5a3 3 0 1 1-2-2.83V7.3L9 8.6z"/></svg><span id="mlabel">Bật nhạc</span><span class="eq"><i></i><i></i><i></i></span></button>
+<div class="hint" id="hint">Bấm để nghe nhạc nền</div>
+
+<script>
+{
+const C=[
+ {id:'hong-nhan',tab:'Hồng Nhan · Thanh Tâm',name:'Hồng Nhan · Thanh Tâm',tag:'Hộp nam châm 20 zip',
+  imgs:[['hn-mix','Hộp mix với zip vàng Thanh Tâm và zip đỏ Hồng Nhan'],['hn-red','Hộp Hồng Nhan màu đỏ cam với zip đỏ'],['hn-banner','Giới thiệu Hồng Nhan và Thanh Tâm']],
+  desc:'Hộp nam châm đỏ cam xếp 20 zip trà: zip đỏ là Hồng Nhan, zip vàng là Thanh Tâm, hoặc kết hợp cả hai.',
+  en:'Ha Giang ancient snow shan black tea with wild orchids · Moc Chau oolong tea',
+  spec:['Hộp nam châm đỏ cam','Zip đỏ: Hồng Nhan','Zip vàng: Thanh Tâm','20 zip / hộp'],
+  opts:[['Hồng Nhan','Hồng trà ướp lan rừng · 20 zip × 10g',1090000],['Thanh Tâm','Ô long Thanh Tâm · 20 zip × 8g',790000],['Set mix Hồng Nhan + Thanh Tâm','20 zip',990000],['Hồng Nhan lẻ','1 zip 10g',50000],['Thanh Tâm lẻ','1 zip 8g',35000]]},
+ {id:'tra-quyt',tab:'Trà Quýt',name:'Hộp Trà Quýt',tag:'Hồng trà quýt Hà Giang',
+  imgs:[['q-case','Hộp da cam có quai xách và hũ sứ Hồng Trà Quýt'],['q-jar','Hũ sứ cam vẽ cành quýt, chữ Hồng Trà Quýt'],['q-fruit','Quả quýt nhồi hồng trà và quả bọc giấy đóng dấu'],['q-many','Những quả trà quýt bọc giấy trắng in dấu đỏ Châm Trà'],['q-open','Hộp da mở cùng hũ sứ và trà quýt'],['q-set','Bộ quà Trà Quýt đầy đủ']],
+  desc:'Hồng trà Hà Giang trong vỏ quýt. Mỗi quả được bọc giấy trắng in dấu son Châm Trà, xếp trong hũ sứ cam, đặt trong hộp da cam có quai xách.',
+  spec:['Hộp da cam có quai xách','Hũ sứ cam nhập khẩu chính ngạch','20 quả / hộp'],
+  opts:[['Hộp Trà Quýt','Trọn hộp 20 quả',1600000],['Trà quýt lẻ','1 quả',35000]]},
+ {id:'van-may',tab:'Vân Mây',name:'Hộp Trà Sứ Vân Mây',tag:'Túi mây và hũ sứ',
+  imgs:[['vm-bag','Túi mây kèm hũ sứ trắng'],['vm-jar','Hũ sứ trắng chạm nổi hoa văn mây'],['vm-open','Hũ sứ Vân Mây mở nắp bên túi mây']],
+  desc:'Túi mây xách cùng một hũ sứ trắng chạm nổi hoa văn mây. Chọn 1 trong 16 loại trà, kèm hướng dẫn sử dụng và tờ giới thiệu trà.',
+  spec:['Túi mây + 1 hũ sứ','100g / hũ (bạch trà 60g)','Kèm hướng dẫn và tờ giới thiệu'],long:1,
+  opts:[['Diệp trà Sùng Đô','',910000],['Hồng trà Sùng Đô','',950000],['Phổ nhĩ sống Sùng Đô','',935000],['Diệp trà Suối Giàng 1 lá','',1050000],['Diệp trà Suối Giàng 2 lá','',930000],['Hồng trà Suối Giàng','',1050000],['Bạch trà Suối Giàng','60g',1280000],['Trà móng rồng Hà Giang','',1350000],['Bạch trà Hà Giang','60g',1070000],['Hồng trà Hà Giang','',1220000],['Diệp trà chốt đỉnh 1 tôm 2 lá Hà Giang','',950000],['Đông Phương Mỹ Nhân','',1150000],['Ô long kim tuyên','',885000],['Ô long tứ quý','',950000],['Ô long thanh tâm','',1000000],['Ô long đỏ thanh tâm','',1000000]]},
+ {id:'in-theo-yeu-cau',tab:'In theo yêu cầu',name:'Hũ sứ in theo yêu cầu',tag:'Quà cá nhân hóa',
+  imgs:[['custom-jar','Hai hũ sứ in chữ Tri ân Thầy Cô và hoa sen, đặt trước túi vải quai tre']],
+  desc:'Hũ sứ in tên, lời chúc, hình ảnh hoặc dấu ấn của doanh nghiệp, tập thể, đựng loại trà bạn chọn. Phù hợp quà tri ân thầy cô, đối tác, khách hàng.',
+  spec:['In tên và thông điệp riêng','Chọn loại trà theo ý','Túi vải quai tre'],
+  opts:[['Hũ sứ in theo yêu cầu','Mẫu in, loại trà và số lượng theo yêu cầu',0]]},
+ {id:'hop-sen',tab:'Hộp Sen',name:'Hộp Sen 20×20',tag:'Hộp gỗ nắp sen',
+  imgs:[['sen-ribbon','Hộp gỗ nắp xanh hoa sen thắt nơ'],['sen-flower','Hộp sen mở với 6 bông sen sấy thăng hoa'],['sen-pack','Hộp sen với hai gói trà 100g và thẻ hướng dẫn'],['sen-tie','Thắt nơ hộp sen']],
+  desc:'Hộp gỗ 20×20 cm, nắp xanh chạm hoa sen trắng, thắt nơ và kèm túi xách. Bên trong có thẻ hướng dẫn pha trà.',
+  spec:['Hộp thắt nơ + túi xách','Kèm hướng dẫn sử dụng'],
+  opts:[['Hồng trà + Diệp trà Sùng Đô','2 gói × 100g',460000],['Hồng trà + Diệp trà Suối Giàng','2 gói × 100g',580000],['Diệp trà chốt đỉnh + Hồng trà Hà Giang','',770000],['Diệp trà Hà Giang ướp sen sấy thăng hoa','6 bông',920000],['Trà Tân Cương ướp sen sấy thăng hoa','6 bông',710000]]}
+];
+/* Các loại trà, nhóm theo dòng trà */
+const T=[
+ ['Hồng trà','Hà Giang, Sùng Đô, Suối Giàng',[['Hồng Nhan','Hà Giang · ướp lan rừng'],['Hồng trà quýt','Hà Giang'],['Hồng trà Hà Giang',''],['Hồng trà Sùng Đô',''],['Hồng trà Suối Giàng','']]],
+ ['Diệp trà','Hà Giang, Suối Giàng, Sùng Đô',[['Diệp trà chốt đỉnh 1 tôm 2 lá','Hà Giang'],['Trà móng rồng','Hà Giang'],['Diệp trà Suối Giàng','1 lá · 2 lá'],['Diệp trà Sùng Đô','']]],
+ ['Ô long','Mộc Châu và các dòng ô long',[['Thanh Tâm','Mộc Châu'],['Đông Phương Mỹ Nhân',''],['Ô long kim tuyên',''],['Ô long tứ quý',''],['Ô long thanh tâm',''],['Ô long đỏ thanh tâm','']]],
+ ['Bạch trà','Hà Giang, Suối Giàng · hũ 60g',[['Bạch trà Hà Giang',''],['Bạch trà Suối Giàng','']]],
+ ['Trà ướp sen','Sen sấy thăng hoa, 6 bông',[['Diệp trà Hà Giang ướp sen',''],['Trà Tân Cương ướp sen','']]],
+ ['Phổ nhĩ','Sùng Đô',[['Phổ nhĩ sống Sùng Đô','']]]
+];
+const vnd=n=>n?n.toLocaleString('vi-VN')+'đ':'Liên hệ báo giá';
+const $=s=>document.querySelector(s);
+
+$('#tgrp').innerHTML=T.map(([n,k,l])=>`<article><h3>${n}</h3><div class="k">${k}</div><ul>${l.map(([a,b])=>`<li><span>${a}</span>${b?`<small>${b}</small>`:''}</li>`).join('')}</ul></article>`).join('');
+$('#chips').innerHTML=[['all','Tất cả'],...C.map(c=>[c.id,c.tab])].map(([id,t],i)=>`<button data-f="${id}" aria-pressed="${i===0}">${t}</button>`).join('');
+$('#cols').innerHTML=C.map((c,ci)=>`<article class="col${ci?'':' first'}${ci%2?' flip':''}" id="${c.id}">
+ <div class="gal"><div class="main"><img src="img/${c.imgs[0][0]}.jpg" alt="${c.imgs[0][1]}" loading="lazy"></div>
+  ${c.imgs.length>1?`<div class="thumbs">${c.imgs.map((m,i)=>`<button data-src="${m[0]}" data-alt="${m[1]}" aria-current="${i===0}" aria-label="Ảnh ${i+1}"><img src="img/${m[0]}.jpg" alt="" loading="lazy"></button>`).join('')}</div>`:''}</div>
+ <div class="info"><span class="tag">${c.tag}</span><h3>${c.name}</h3>${c.en?`<div class="en">${c.en}</div>`:''}
+  <p>${c.desc}</p><ul class="spec">${c.spec.map(s=>`<li>${s}</li>`).join('')}</ul>
+  <div class="opts${c.long?' long':''}">${c.opts.map(o=>`<div class="opt"><div class="n">${o[0]}${o[1]?`<small>${o[1]}</small>`:''}</div><div class="p">${vnd(o[2])}</div></div>`).join('')}</div>
+  ${c.long?`<div class="note">${c.opts.length} loại trà · cuộn để xem hết</div>`:''}
+  <div class="custom">Có thể khắc tên, đổi loại trà, in logo, ảnh hoặc chữ viết tay theo yêu cầu. <a href="#dich-vu">Xem thêm</a></div>
+ </div></article>`).join('');
+
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.f){document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',b===t));
+  let n=0;document.querySelectorAll('.col').forEach(c=>{const s=t.dataset.f==='all'||c.id===t.dataset.f;c.style.display=s?'':'none';c.classList.toggle('first',s&&!n++)});return}
+ if(t.dataset.src){const g=t.closest('.gal'),im=g.querySelector('.main img');im.src='img/'+t.dataset.src+'.jpg';im.alt=t.dataset.alt;
+  g.querySelectorAll('.thumbs button').forEach(b=>b.setAttribute('aria-current',b===t))}
+});
+
+/* ---------- Nhạc nền: file audio/nhac-nen.mp3, lặp lại ---------- */
+const au=new Audio('audio/nhac-nen.mp3');au.loop=true;au.preload='none';au.volume=0;
+let playing=false,fade=0;
+const btn=$('#music'),hint=$('#hint');
+let pref=null;try{pref=localStorage.getItem('cham-music')}catch(e){}
+function ramp(to,done){clearInterval(fade);fade=setInterval(()=>{const v=au.volume+(to>au.volume?.05:-.08);
+ if((to>au.volume&&v>=to)||(to<=au.volume&&v<=to)){au.volume=to;clearInterval(fade);done&&done()}else au.volume=Math.max(0,Math.min(1,v))},80)}
+function ui(){btn.classList.toggle('on',playing);btn.setAttribute('aria-pressed',playing);$('#mlabel').textContent=playing?'Tắt nhạc':'Bật nhạc';hint.classList.add('off')}
+function play(){playing=true;ui();const r=au.play();if(r&&r.catch)r.catch(()=>{playing=false;ui()});ramp(.6)}
+function stop(){playing=false;ui();ramp(0,()=>au.pause())}
+btn.addEventListener('click',e=>{e.stopPropagation();playing?stop():play();try{localStorage.setItem('cham-music',playing?'on':'off')}catch(err){}});
+if(pref!=='off')document.addEventListener('pointerdown',function f(e){if(e.target.closest('#music'))return;document.removeEventListener('pointerdown',f,true);play()},{capture:true});
+setTimeout(()=>hint.classList.add('off'),7000);
+
+/* ---------- Lá trà rơi ---------- */
+const cv=$('#leaves'),cx=cv.getContext('2d');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W=0,H=0,dpr=1,L=[];
+const cols=[['#6f9a3c','#4c7a2a'],['#86a84a','#5d8131'],['#a98a3a','#7c6224'],['#5b8a3a','#3f6524']];
+function size(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
+function mk(top){const s=10+Math.random()*12;return{x:Math.random()*W,y:top?-30-Math.random()*H:Math.random()*H,s,vy:.35+Math.random()*.55+s/60,ph:Math.random()*6.28,sw:.6+Math.random()*1.2,r:Math.random()*6.28,vr:(Math.random()-.5)*.03,flip:Math.random()*6.28,c:cols[Math.floor(Math.random()*cols.length)],a:.55+Math.random()*.35}}
+function leaf(p){
+ const s=p.s,k=Math.cos(p.flip);
+ cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.scale(1,.35+.65*Math.abs(k));cx.globalAlpha=p.a;
+ cx.beginPath();cx.moveTo(0,-s);cx.bezierCurveTo(s*.62,-s*.55,s*.55,s*.5,0,s);cx.bezierCurveTo(-s*.55,s*.5,-s*.62,-s*.55,0,-s);
+ cx.fillStyle=k>0?p.c[0]:p.c[1];cx.fill();
+ cx.beginPath();cx.moveTo(0,-s*.9);cx.quadraticCurveTo(s*.08,0,0,s*1.25);cx.strokeStyle='#ffffff55';cx.lineWidth=1;cx.stroke();
+ cx.restore();
+}
+let raf=0,last=0;
+function tick(t){
+ const dt=Math.min(3,(t-last)/16.7||1);last=t;cx.clearRect(0,0,W,H);
+ for(const p of L){p.ph+=.02*dt;p.y+=p.vy*dt;p.x+=Math.sin(p.ph)*p.sw*dt*.6;p.r+=p.vr*dt;p.flip+=.03*dt;
+  if(p.y>H+30)Object.assign(p,mk(true),{y:-20});leaf(p)}
+ raf=requestAnimationFrame(tick);
+}
+function start(){size();const n=Math.round(Math.min(22,Math.max(10,W/70)));L=Array.from({length:n},()=>mk(false));
+ if(still){for(const p of L)leaf(p);return}cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)}
+const onR=()=>{size();if(still)for(const p of L)leaf(p)};
+addEventListener('resize',onR);
+document.addEventListener('visibilitychange',()=>{if(still)return;if(document.hidden)cancelAnimationFrame(raf);else{last=performance.now();raf=requestAnimationFrame(tick)}});
+start();
+}
+</script>
+</body>
+</html>
