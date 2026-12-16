@@ -54,12 +54,12 @@ nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--rt)}
 .hero .story{font-size:clamp(17px,1.6vw,20px);line-height:1.8;margin:22px 0 0}
 .hero .sign{margin:22px 0 0;font-family:"Playfair Display",serif;font-size:clamp(18px,1.8vw,22px);color:var(--gold);letter-spacing:.04em}
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-.hero .ph{position:relative;aspect-ratio:3/4;max-width:520px;justify-self:center;width:100%;border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -20px #000a}
-.hero .ph img{width:100%;height:100%;object-fit:cover}
+.hero .ph{position:relative;aspect-ratio:1254/960;width:100%;border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -20px #000a}
+.hero .ph img,.hero .ph canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero .ph .seal{position:absolute;left:16px;bottom:16px;background:#fffdf9;padding:10px;border-radius:8px;width:84px;height:auto}
 .facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:28px;font-size:14px;color:#f0cdb9}
 .facts span::before{content:"";display:inline-block;width:7px;height:7px;background:var(--gold);transform:rotate(45deg);margin-right:9px;vertical-align:2px}
-@media(max-width:800px){.hero .wrap{grid-template-columns:1fr}.hero .ph{max-width:420px}}
+@media(max-width:800px){.hero .wrap{grid-template-columns:1fr}.hero .ph{max-width:none}}
 
 /* services */
 .svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,28px)}
@@ -192,7 +192,7 @@ footer img{width:64px;background:#fffdf9;padding:6px;border-radius:6px}
     <p class="sign">CHÂM TRÀ – Châm vị, trao thiện ý.</p>
     <div class="facts"><span>Đa dạng loại trà và kiểu hộp quà</span><span>Xuất hóa đơn VAT cho doanh nghiệp</span></div>
   </div>
-  <div class="ph"><img src="q-set.jpg" alt="Hộp Trà Quýt: hộp da cam có quai xách, hũ sứ cam và quả quýt bọc giấy đóng dấu Châm Trà"><img class="seal" src="logo.png" alt=""></div>
+  <div class="ph"><img id="heroimg" src="hero-tra.jpg" alt="Tranh bốn người mặc áo truyền thống ngồi quanh bàn đá, nâng chén trà bên ấm trà và đĩa bánh"><canvas id="herocv" aria-hidden="true"></canvas></div>
 </div></section>
 
 <section class="band" id="dich-vu"><div class="wrap">
@@ -397,6 +397,37 @@ document.addEventListener('click',e=>{
  if(t.dataset.src){const g=t.closest('.gal'),im=g.querySelector('.main img');im.src=''+t.dataset.src+'.jpg';im.alt=t.dataset.alt;
   g.querySelectorAll('.thumbs button').forEach(b=>b.setAttribute('aria-current',b===t))}
 });
+
+
+/* ---------- Tranh đầu trang: khói trà bay, tay nâng chén khẽ động ---------- */
+{
+const im=document.getElementById('heroimg'),hc=document.getElementById('herocv'),g=hc.getContext('2d');
+const IW=1254,IH=960;
+// [tâm x,y, bán kính x,y, điểm xoay x,y, độ nghiêng, nhịp, pha]
+const HANDS=[[462,412,75,70,405,445,1.1,5.2,0],[373,555,62,88,345,620,1.0,6.1,1.7],[671,417,58,85,690,490,1.2,5.6,3.1],[876,562,60,86,900,640,1.0,6.6,4.4]];
+const CUPS=[[490,360,0],[380,490,1],[678,355,2],[871,496,3],[457,712,-1],[660,718,-1],[583,676,-1]];
+let patches=[],P=[],cw=0,ch=0,k=1,dp=1,t0=0,last=0,run=false,raf2=0;
+function patch(h){const [cx,cy,rx,ry]=h,w=rx*2,hh=ry*2,c=document.createElement('canvas');c.width=w;c.height=hh;const x=c.getContext('2d');
+ x.drawImage(im,cx-rx,cy-ry,w,hh,0,0,w,hh);x.globalCompositeOperation='destination-in';
+ x.save();x.translate(rx,ry);x.scale(1,ry/rx);const gr=x.createRadialGradient(0,0,0,0,0,rx);gr.addColorStop(0,'#000');gr.addColorStop(.72,'#000');gr.addColorStop(1,'#0000');x.fillStyle=gr;x.fillRect(-rx,-rx,w,w);x.restore();return c}
+function fit(){dp=Math.min(2,devicePixelRatio||1);cw=hc.clientWidth;ch=hc.clientHeight;hc.width=cw*dp;hc.height=ch*dp;k=Math.max(cw/IW,ch/IH)}
+function pose(h,t){const a=Math.sin(t/h[7]*6.283+h[8]);return{r:a*h[6]*Math.PI/180,y:Math.sin(t/h[7]*6.283+h[8]+.9)*1.6}}
+function mv(h,t,x,y){const p=pose(h,t),c=Math.cos(p.r),s=Math.sin(p.r),dx=x-h[4],dy=y-h[5];return[h[4]+dx*c-dy*s,h[5]+dx*s+dy*c+p.y]}
+function emit(t){for(const c of CUPS){if(Math.random()>(c[2]<0?.35:.3))continue;let [x,y]=c;if(c[2]>=0)[x,y]=mv(HANDS[c[2]],t,x,y);
+ P.push({x:x+(Math.random()-.5)*10,y,born:t,life:2.6+Math.random()*2,rise:60+Math.random()*70,sw:5+Math.random()*9,ph:t*.8+Math.random()*.6,r0:2+Math.random()*2})}}
+function frame(ms){if(!run)return;const t=(ms-t0)/1000;g.setTransform(dp,0,0,dp,0,0);g.clearRect(0,0,cw,ch);
+ g.translate((cw-IW*k)/2,(ch-IH*k)/2);g.scale(k,k);g.drawImage(im,0,0,IW,IH);
+ HANDS.forEach((h,i)=>{const p=pose(h,t);g.save();g.translate(h[4],h[5]+p.y);g.rotate(p.r);g.translate(-h[4],-h[5]);g.drawImage(patches[i],h[0]-h[2],h[1]-h[3]);g.restore()});
+ if(t-last>.05){emit(t);last=t}
+ P=P.filter(q=>t-q.born<q.life);
+ for(const q of P){const u=(t-q.born)/q.life,y=q.y-q.rise*u,x=q.x+Math.sin(q.ph+u*4)*q.sw*u,r=q.r0+u*13,a=Math.sin(Math.PI*u)**1.5*.18;
+  const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,`rgba(255,250,240,${a})`);gr.addColorStop(1,'rgba(255,250,240,0)');g.fillStyle=gr;g.fillRect(x-r,y-r,r*2,r*2)}
+ raf2=requestAnimationFrame(frame)}
+function start(){if(run||matchMedia('(prefers-reduced-motion: reduce)').matches)return;fit();if(!patches.length)patches=HANDS.map(patch);run=true;t0=performance.now();last=0;raf2=requestAnimationFrame(frame)}
+function stopH(){run=false;cancelAnimationFrame(raf2)}
+const go=()=>{new IntersectionObserver(e=>{e[0].isIntersecting?start():stopH()}).observe(hc);addEventListener('resize',()=>{if(run)fit()})};
+im.complete&&im.naturalWidth?go():im.addEventListener('load',go,{once:true});
+}
 
 /* ---------- Nhạc nền: file nhac-nen.mp3, lặp lại ---------- */
 const au=new Audio('nhac-nen.mp3');au.loop=true;au.preload='none';au.volume=0;
