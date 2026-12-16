@@ -108,22 +108,56 @@ nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--rt)}
 @media(max-width:700px){.feat{grid-template-columns:1fr}}
 
 /* collections */
-.chips{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
-@media(min-width:700px){.chips{flex-wrap:wrap;overflow:visible}}
-.chips button{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
-.chips button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
-.col{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);padding-block:clamp(32px,4vw,56px);border-top:1px solid var(--line)}
-.col.first{border-top:0}
-.col.flip .gal{order:2}
-@media(max-width:860px){.col{grid-template-columns:1fr}.col.flip .gal{order:0}}
+.cats{display:flex;gap:clamp(6px,1.6vw,18px);overflow-x:auto;padding:4px 2px 14px;margin-bottom:clamp(14px,2vw,26px);scroll-snap-type:x proximity}
+.cats button{flex:none;display:flex;flex-direction:column;align-items:center;gap:7px;width:clamp(78px,9vw,104px);padding:0;border:0;background:none;color:var(--mute);font-size:13px;line-height:1.2;text-align:center;scroll-snap-align:start}
+.cats .ic{position:relative;display:grid;place-items:center;width:clamp(58px,6.4vw,72px);aspect-ratio:1;border-radius:50%;background:var(--soft);border:1.5px solid var(--line);color:var(--rt);transition:transform .25s,background .25s,color .25s}
+.cats .ic svg{width:56%;height:56%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.cats .ic i{position:absolute;top:-3px;right:-3px;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:var(--gold);color:#3a1a05;font:600 12px/22px "Be Vietnam Pro",sans-serif}
+.cats button:hover .ic{transform:translateY(-3px)}
+.cats button[aria-pressed=true]{color:var(--rt);font-weight:600}
+.cats button[aria-pressed=true] .ic{background:var(--red);border-color:var(--red);color:#fff}
+.cats{justify-content:space-between;border-bottom:1px solid var(--line)}
+@media(min-width:700px){.cats{justify-content:flex-start;gap:clamp(18px,4vw,48px)}}
+.boxes{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:2px;margin:0 0 clamp(16px,2vw,24px)}
+.boxes:empty{display:none}
+@media(max-width:700px){.boxes{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px)}.boxes button{flex:none}.card h3{font-size:15px}.card .sub{display:none}}
+.boxes button{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:14px}
+.boxes svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;color:var(--rt)}
+.boxes button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}.boxes button[aria-pressed=true] svg{color:#fff}
+.soon{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:clamp(30px,5vw,60px) 16px;border:1.5px dashed var(--line);border-radius:20px;color:var(--mute)}
+.soon .ic{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:var(--soft);color:var(--rt)}
+.soon .ic svg{width:48px;height:48px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.soon b{font-family:"Playfair Display",serif;font-size:24px;color:var(--rt)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,40vw),1fr));gap:clamp(12px,2vw,26px)}
+.card{position:relative;display:flex;flex-direction:column;text-align:left;padding:0;border:0;background:none;color:inherit;font:inherit}
+.card .ph{position:relative;aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:var(--soft)}
+.card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .45s,transform .6s}
+.card .ph img+img{opacity:0}
+.card:hover .ph img:first-child,.card:focus-visible .ph img:first-child{opacity:0}
+.card:hover .ph img+img,.card:focus-visible .ph img+img{opacity:1;transform:scale(1.03)}
+.card .ph .tg{position:absolute;left:10px;top:10px;display:flex;gap:5px}
+.card .ph .tg span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:color-mix(in srgb,var(--card) 88%,transparent);color:var(--rt);box-shadow:0 2px 8px #0002}
+.card .ph .tg svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.card .ph .more{position:absolute;right:10px;bottom:10px;padding:6px 12px;border-radius:99px;background:var(--red);color:#fff;font-size:13px;font-weight:600;opacity:0;transform:translateY(6px);transition:.3s}
+.card:hover .more,.card:focus-visible .more{opacity:1;transform:none}
+.card h3{font-size:clamp(16px,1.5vw,20px);color:var(--rt);margin:12px 2px 4px;line-height:1.25;letter-spacing:.01em}
+.card .pr{margin:0 2px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;font-size:15px}
+.card .pr small{font-weight:400;color:var(--mute)}
+.card .sub{margin:2px 2px 0;font-size:13px;color:var(--mute)}
+@media(hover:none){.card .ph .more{opacity:1;transform:none;padding:4px 10px;font-size:12px}}
+dialog#pd{width:min(1080px,94vw);max-height:92vh;padding:0;border:0;border-radius:22px;background:var(--bg);color:var(--ink);box-shadow:0 30px 80px #0008;overflow:auto}
+dialog#pd::backdrop{background:#2a0b0dcc;backdrop-filter:blur(3px)}
+#pd .x{position:sticky;top:10px;float:right;margin:10px 10px 0 0;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:26px;line-height:1}
+#pd-b{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);padding:clamp(16px,3vw,36px)}
+@media(max-width:760px){#pd-b{grid-template-columns:1fr}dialog#pd{width:100vw;max-width:100vw;max-height:100dvh;height:100dvh;border-radius:0}}
 .gal .main{aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:var(--soft)}
 .gal .main img{width:100%;height:100%;object-fit:contain}
 .thumbs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:10px;padding-bottom:4px}
-.thumbs button{flex:none;width:76px;height:76px;padding:0;border-radius:10px;overflow:hidden;border:2px solid transparent;background:none;scroll-snap-align:start}
+.thumbs button{flex:none;width:72px;height:72px;padding:0;border-radius:10px;overflow:hidden;border:2px solid transparent;background:none;scroll-snap-align:start}
 .thumbs button[aria-current=true]{border-color:var(--red)}
 .thumbs img{width:100%;height:100%;object-fit:contain;background:var(--soft)}
 .info .tag{display:inline-block;font-size:13px;color:var(--gold2);font-weight:600;margin-bottom:8px}
-.info h3{font-size:clamp(28px,3.4vw,40px);color:var(--rt)}
+.info h3{font-size:clamp(26px,3vw,36px);color:var(--rt)}
 .info .en{font-style:italic;color:var(--mute);font-size:15px;margin-top:4px}
 .info p{margin:14px 0}
 .spec{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px;padding:0;list-style:none}
@@ -133,10 +167,11 @@ nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--rt)}
 .opt:first-child{border-top:0}
 .opt .n{font-weight:500}.opt .n small{display:block;color:var(--mute);font-weight:400;font-size:13px}
 .opt .p{font-weight:600;color:var(--rt);white-space:nowrap;font-variant-numeric:tabular-nums}
-.opts.long{max-height:430px;overflow-y:auto}
+.opts.long{max-height:360px;overflow-y:auto}
 .note{font-size:13px;color:var(--mute);margin-top:8px}
 .custom{margin-top:12px;font-size:14px;padding:10px 14px;border-radius:10px;background:var(--soft);border:1px dashed var(--gold2)}
 .custom a{color:var(--gold2);font-weight:600}
+.pd-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 
 /* order + biz */
 .terms{background:var(--deep);color:#f6e3d6}
@@ -228,8 +263,10 @@ footer img{width:64px;background:#fffdf9;padding:6px;border-radius:6px}
 
 <section class="band" id="san-pham"><div class="wrap">
   <div class="sec-h"><h2>Bộ sưu tập</h2><p>Giá chưa gồm VAT và phí vận chuyển. Mọi hộp đều có thể đổi trà và cá nhân hóa.</p></div>
-  <div class="chips" id="chips" role="group" aria-label="Lọc bộ sưu tập"></div>
-  <div id="cols"></div>
+  <div class="cats" id="cats" role="group" aria-label="Lọc theo kiểu quà"></div>
+  <div class="boxes" id="boxes" role="group" aria-label="Lọc theo kiểu hộp"></div>
+  <div class="grid" id="grid"></div>
+  <dialog id="pd" aria-labelledby="pd-h"><button class="x" id="pd-x" aria-label="Đóng">×</button><div id="pd-b"></div></dialog>
 </div></section>
 
 <section class="band terms" id="doanh-nghiep"><div class="wrap">
@@ -265,48 +302,48 @@ footer img{width:64px;background:#fffdf9;padding:6px;border-radius:6px}
 <script>
 {
 const C=[
- {id:'tra-quyt',tab:'SET TRÀ QUÝT',name:'SET TRÀ QUÝT',tag:'Hồng trà quýt Hà Giang',
+ {id:'tra-quyt',grp:'set',cat:['hu','tui'],tab:'SET TRÀ QUÝT',name:'SET TRÀ QUÝT',tag:'Hồng trà quýt Hà Giang',
   imgs:[['q-case','Hộp da cam có quai xách và hũ sứ Hồng Trà Quýt'],['q-jar','Hũ sứ cam vẽ cành quýt, chữ Hồng Trà Quýt'],['q-fruit','Quả quýt nhồi hồng trà và quả bọc giấy đóng dấu'],['q-many','Những quả trà quýt bọc giấy trắng in dấu đỏ Châm Trà'],['q-open','Hộp da mở cùng hũ sứ và trà quýt'],['q-set','Bộ quà Trà Quýt đầy đủ']],
   desc:'Hồng trà Hà Giang trong vỏ quýt. Mỗi quả được bọc giấy trắng in dấu son Châm Trà, xếp trong hũ sứ cam, đặt trong hộp da cam có quai xách.',
   spec:['Hộp da cam có quai xách','Hũ sứ cam nhập khẩu chính ngạch','20 quả / hộp'],
   opts:[['Hộp Trà Quýt','Trọn hộp 20 quả',1600000],['Trà quýt lẻ','1 quả',35000]]},
- {id:'van-may',tab:'SET SỨ TRẮNG VÂN MÂY',name:'SET SỨ TRẮNG VÂN MÂY',tag:'Túi mây và hũ sứ',
+ {id:'van-may',grp:'set',cat:['hu','tui'],tab:'SET SỨ TRẮNG VÂN MÂY',name:'SET SỨ TRẮNG VÂN MÂY',tag:'Túi mây và hũ sứ',
   imgs:[['vm-tea','Túi mây quai đan, hũ sứ trắng chạm mây, chén sứ và bạch trà trên khay tre'],['vm-bag','Túi mây kèm hũ sứ trắng'],['vm-jar','Hũ sứ trắng chạm nổi hoa văn mây'],['vm-open','Hũ sứ Vân Mây mở nắp bên túi mây']],
   desc:'Túi mây xách cùng một hũ sứ trắng chạm nổi hoa văn mây. Chọn 1 trong 16 loại trà, kèm hướng dẫn sử dụng và tờ giới thiệu trà.',
   spec:['Túi mây + 1 hũ sứ','100g / hũ (bạch trà 60g)','Kèm hướng dẫn và tờ giới thiệu'],long:1,
   opts:[['Diệp trà Sùng Đô','',910000],['Hồng trà Sùng Đô','',950000],['Phổ nhĩ sống Sùng Đô','',935000],['Diệp trà Suối Giàng 1 lá','',1050000],['Diệp trà Suối Giàng 2 lá','',930000],['Hồng trà Suối Giàng','',1050000],['Bạch trà Suối Giàng','60g',1280000],['Trà móng rồng Hà Giang','',1350000],['Bạch trà Hà Giang','60g',1070000],['Hồng trà Hà Giang','',1220000],['Diệp trà chốt đỉnh 1 tôm 2 lá Hà Giang','',950000],['Đông Phương Mỹ Nhân','',1150000],['Ô long kim tuyên','',885000],['Ô long tứ quý','',950000],['Ô long thanh tâm','',1000000],['Ô long đỏ thanh tâm','',1000000]]},
- {id:'hop-sen',tab:'HỘP SEN XANH',name:'HỘP SEN XANH',tag:'Hộp gỗ nắp sen',
+ {id:'hop-sen',grp:'set',cat:['go'],tab:'HỘP SEN XANH',name:'HỘP SEN XANH',tag:'Hộp gỗ nắp sen',
   imgs:[['sen-ribbon','Hộp gỗ nắp xanh hoa sen thắt nơ'],['sen-flower','Hộp sen mở với 6 bông sen sấy thăng hoa'],['sen-pack','Hộp sen với hai gói trà 100g và thẻ hướng dẫn'],['sen-tie','Thắt nơ hộp sen']],
   desc:'Hộp gỗ 20×20 cm, nắp xanh chạm hoa sen trắng, thắt nơ và kèm túi xách. Bên trong có thẻ hướng dẫn pha trà.',
   spec:['Hộp thắt nơ + túi xách','Kèm hướng dẫn sử dụng'],
   opts:[['Hồng trà + Diệp trà Sùng Đô','2 gói × 100g',460000],['Hồng trà + Diệp trà Suối Giàng','2 gói × 100g',580000],['Diệp trà chốt đỉnh + Hồng trà Hà Giang','',770000],['Diệp trà Hà Giang ướp sen sấy thăng hoa','6 bông',920000],['Trà Tân Cương ướp sen sấy thăng hoa','6 bông',710000]]},
- {id:'hong-nhan',tab:'HỒNG NHAN · THANH TÂM',name:'HỒNG NHAN · THANH TÂM',tag:'Hộp nam châm 20 zip',
+ {id:'hong-nhan',grp:'set',cat:['giay'],tab:'HỒNG NHAN · THANH TÂM',name:'HỒNG NHAN · THANH TÂM',tag:'Hộp nam châm 20 zip',
   imgs:[['hn-banner','Giới thiệu Hồng Nhan và Thanh Tâm, có logo Châm Trà'],['hn-mix','Hộp mix với zip vàng Thanh Tâm và zip đỏ Hồng Nhan'],['hn-red','Hộp Hồng Nhan màu đỏ cam với zip đỏ']],
   desc:'Hộp nam châm đỏ cam xếp 20 zip trà: zip đỏ là Hồng Nhan, zip vàng là Thanh Tâm, hoặc kết hợp cả hai.',
   en:'Ha Giang ancient snow shan black tea with wild orchids · Moc Chau oolong tea',
   spec:['Hộp nam châm đỏ cam','Zip đỏ: Hồng Nhan','Zip vàng: Thanh Tâm','20 zip / hộp'],
   opts:[['Hồng Nhan','Hồng trà ướp lan rừng · 20 zip × 10g',1090000],['Thanh Tâm','Ô long Thanh Tâm · 20 zip × 8g',790000],['Set mix Hồng Nhan + Thanh Tâm','20 zip',990000],['Hồng Nhan lẻ','1 zip 10g',50000],['Thanh Tâm lẻ','1 zip 8g',35000]]},
- {id:'go-doi',tab:'SET GỖ ĐÔI',name:'SET GỖ ĐÔI',tag:'Hộp gỗ, hai hũ sứ men rạn',
+ {id:'go-doi',grp:'set',cat:['go','hu'],tab:'SET GỖ ĐÔI',name:'SET GỖ ĐÔI',tag:'Hộp gỗ, hai hũ sứ men rạn',
   imgs:[['gd-box','Hộp gỗ nâu sẫm có khóa, hai hũ sứ men rạn xanh ngọc và túi xách'],['gd-open','Hộp gỗ mở nắp, hai hũ sứ nằm trên lót nỉ xám'],['gd-jars','Hai hũ sứ viết tay Hồng Trà và Diệp Trà Shan tuyết cổ thụ Suối Giàng'],['gd-card','Thiệp và tờ giới thiệu các loại trà kèm theo set']],
   desc:'Hộp gỗ đựng hai hũ sứ men rạn xanh ngọc nắp kim loại, kèm túi xách. Tên trà có thể viết tay lên hũ, ví dụ Hồng Trà và Diệp Trà Shan tuyết cổ thụ Suối Giàng.',
   spec:['Hộp gỗ có khóa','2 hũ sứ men rạn','Túi xách','Thiệp + tờ giới thiệu trà'],
   opts:[['Set gỗ đôi','2 hũ, chọn loại trà theo ý',0]]},
- {id:'don-van-vang',tab:'SET ĐƠN VÂN VÀNG',name:'SET ĐƠN VÂN VÀNG',tag:'Hộp vân gỗ, một hũ sứ',
+ {id:'don-van-vang',grp:'set',cat:['go','hu'],tab:'SET ĐƠN VÂN VÀNG',name:'SET ĐƠN VÂN VÀNG',tag:'Hộp vân gỗ, một hũ sứ',
   imgs:[['dv-set','Hộp vân gỗ bóng có biểu tượng đồng, túi xách cùng màu vân gỗ và hũ sứ xanh nắp vàng'],['dv-open','Hộp vân gỗ mở nắp, lót nhung đỏ, hũ sứ xanh ngọc nằm bên trong'],['dv-jar','Hũ sứ tròn men xanh ngọc nắp kim loại vàng trên tay']],
   desc:'Hộp vân gỗ bóng gắn biểu tượng màu đồng, đi kèm túi xách cùng vân gỗ, quai dây thừng. Bên trong lót nhung đỏ, đựng một hũ sứ tròn men xanh ngọc, nắp kim loại vàng.',
   spec:['Hộp vân gỗ bóng','Lót nhung đỏ','1 hũ sứ men xanh ngọc','Nắp kim loại vàng','Túi xách vân gỗ'],
   opts:[['Set đơn vân vàng','1 hũ, chọn loại trà theo ý',0]]},
- {id:'son-thuy',tab:'SET ĐƠN SƠN THỦY',name:'SET ĐƠN SƠN THỦY',tag:'Hũ sứ vẽ sơn thủy',
+ {id:'son-thuy',grp:'set',cat:['hu'],tab:'SET ĐƠN SƠN THỦY',name:'SET ĐƠN SƠN THỦY',tag:'Hũ sứ vẽ sơn thủy',
   imgs:[['st-jar','Hũ sứ trắng vẽ tranh sơn thủy có tháp và đồi, nắp men xám xanh, tua rua nâu'],['dv-open','Hộp vân gỗ mở nắp, lót nhung đỏ']],
   desc:'Hũ sứ trắng vẽ tranh sơn thủy với ngọn tháp và đồi xanh, nắp men xám xanh có núm, buộc tua rua nâu.',
   spec:['1 hũ sứ trắng vẽ sơn thủy','Nắp men xám xanh','Tua rua nâu'],
   opts:[['Set đơn sơn thủy','1 hũ, chọn loại trà theo ý',0]]},
- {id:'go-am-chen',tab:'SET GỖ TRÀ + BỘ ẤM CHÉN',name:'SET GỖ TRÀ + BỘ ẤM CHÉN',tag:'Hộp gỗ, hũ trà, ấm và chén',
+ {id:'go-am-chen',grp:'set',cat:['go','am'],tab:'SET GỖ TRÀ + BỘ ẤM CHÉN',name:'SET GỖ TRÀ + BỘ ẤM CHÉN',tag:'Hộp gỗ, hũ trà, ấm và chén',
   imgs:[['ac-set','Hộp gỗ nâu sẫm có biểu tượng vàng, hũ trà, ấm và hai chén sứ trắng vẽ hoa mộc lan và bướm, cùng túi xách'],['ac-open','Hộp gỗ mở nắp lót nhung đỏ, đựng hũ trà, ấm và hai chén']],
   desc:'Hộp gỗ nâu sẫm gắn biểu tượng màu vàng, lót nhung đỏ, đựng một hũ trà, một ấm và hai chén sứ trắng vẽ hoa mộc lan hồng và bướm. Kèm túi xách đồng màu.',
   spec:['Hộp gỗ lót nhung đỏ','1 hũ trà','1 ấm + 2 chén','Túi xách'],
   opts:[['Set gỗ trà + bộ ấm chén','Hũ trà, ấm và 2 chén; chọn loại trà theo ý',0]]},
- {id:'hu-su',tab:'SET GẤM ĐÔI VẼ SEN',name:'SET GẤM ĐÔI VẼ SEN',tag:'Túi gấm, hai hũ sứ vẽ sen',
+ {id:'hu-su',grp:'set',cat:['tui','hu'],tab:'SET GẤM ĐÔI VẼ SEN',name:'SET GẤM ĐÔI VẼ SEN',tag:'Túi gấm, hai hũ sứ vẽ sen',
   imgs:[['gs-set','Túi gấm xanh ngọc ánh vàng quai mây tròn, tua rua xanh, cạnh hai hũ sứ màu kem vẽ hoa sen'],['gs-bag','Túi gấm xanh ngọc quai mây xách trên tay'],['gs-inside','Bên trong túi gấm đựng vừa hai hũ sứ'],['custom-jar','Mẫu in theo yêu cầu: hai hũ sứ in chữ Tri ân Thầy Cô']],
   desc:'Túi gấm xanh ngọc ánh vàng, quai mây tròn, treo tua rua xanh, bên trong đựng vừa hai hũ sứ màu kem vẽ hoa sen. Có thể in tên, lời chúc hoặc dấu ấn tập thể, doanh nghiệp lên hũ, như mẫu Tri ân Thầy Cô.',
   spec:['Túi gấm quai mây','2 hũ sứ vẽ sen','Tua rua xanh','In chữ theo yêu cầu'],
@@ -325,21 +362,54 @@ const vnd=n=>n?n.toLocaleString('vi-VN')+'đ':'Liên hệ báo giá';
 const $=s=>document.querySelector(s);
 
 $('#tgrp').innerHTML=T.map(([n,k,l])=>`<article><h3>${n}</h3><div class="k">${k}</div><ul>${l.map(([a,b])=>`<li><span>${a}</span>${b?`<small>${b}</small>`:''}</li>`).join('')}</ul></article>`).join('');
-$('#chips').innerHTML=[['all','Tất cả'],...C.map(c=>[c.id,c.tab])].map(([id,t],i)=>`<button data-f="${id}" aria-pressed="${i===0}">${t}</button>`).join('');
-$('#cols').innerHTML=C.map((c,ci)=>`<article class="col${ci?'':' first'}${ci%2?' flip':''}" id="${c.id}">
- <div class="gal"><div class="main"><img src="${c.imgs[0][0]}.jpg" alt="${c.imgs[0][1]}" loading="lazy"></div>
-  ${c.imgs.length>1?`<div class="thumbs">${c.imgs.map((m,i)=>`<button data-src="${m[0]}" data-alt="${m[1]}" aria-current="${i===0}" aria-label="Ảnh ${i+1}"><img src="${m[0]}.jpg" alt="" loading="lazy"></button>`).join('')}</div>`:''}</div>
- <div class="info"><span class="tag">${c.tag}</span><h3>${c.name}</h3>${c.en?`<div class="en">${c.en}</div>`:''}
+/* Danh mục lớn (icon) và kiểu hộp trong Set quà tặng. Thêm sản phẩm: ghi grp (danh mục) và cat (kiểu hộp, chỉ cho set quà) */
+const ICON={
+ set:'<rect x="3.5" y="9" width="17" height="11" rx="1"/><path d="M2.5 6.5h19V9h-19z"/><path d="M12 6.5V20"/><path d="M12 6.5C10 3 7 3.5 7.5 5.5s3.5 1 4.5 1M12 6.5c2-3.5 5-3 4.5-1s-3.5 1-4.5 1"/>',
+ le:'<path d="M12 21c-4.5-2-7-6-7-10.5C5 6 8 3.5 12 3c4 .5 7 3 7 7.5 0 4.5-2.5 8.5-7 10.5z"/><path d="M12 21V8M12 12l-3-2.5M12 15.5l3.5-3"/>',
+ cu:'<path d="M4 13h13l-1 5.5a2 2 0 0 1-2 1.5H7a2 2 0 0 1-2-1.5z"/><path d="M17 14.5h1.5a2 2 0 0 1 0 4H16.5"/><path d="M7 13c0-3 1.5-5 3.5-5S14 10 14 13"/><path d="M10.5 8V6M8 4.5c.5 1 1.5 1 2.5 0s2-1 2.5 0"/>',
+ am:'<path d="M5 11h12v2a6 6 0 0 1-12 0z"/><path d="M8 8h6M11 5.5V8"/><path d="M17 12.5c2.5-.5 3.5 1 2.5 2.5l-2 1.5"/><path d="M5 12.5 2.5 10"/><path d="M3 21h16"/>',
+ pk:'<circle cx="9.5" cy="10.5" r="6"/><path d="M6 8.5h7M5.6 11.5h7.8M7 14.5h5M7.5 5.5v10M11.5 5.5v10"/><path d="M14 14.5l6.5 6"/>',
+ go:'<rect x="3" y="8" width="18" height="12" rx="1.5"/><path d="M3 12h18M10 12v3h4v-3"/><path d="M5 8l2-4h10l2 4"/>',
+ hu:'<path d="M9 3h6M8.5 3.5 9 6h6l.5-2.5"/><path d="M9 6C5.5 7 4.5 10 4.5 13c0 4 3.2 7.5 7.5 7.5s7.5-3.5 7.5-7.5c0-3-1-6-4.5-7"/><path d="M8 12c1.5-1.2 2.7 1.2 4 0s2.5 1.2 4 0"/>',
+ tui:'<path d="M5 9h14l-1.2 10.5a1.5 1.5 0 0 1-1.5 1.5H7.7a1.5 1.5 0 0 1-1.5-1.5z"/><path d="M8.5 9a3.5 4.5 0 0 1 7 0"/>',
+ giay:'<rect x="4" y="7" width="16" height="13" rx="1"/><path d="M4 11h16M9 7v4M15 7v4"/>'};
+const GRPS=[['set','Set quà tặng'],['le','Trà bán lẻ'],['cu','Trà cụ'],['am','Ấm chén'],['pk','Phụ kiện trà']];
+const BOX=[['all','Tất cả'],['go','Hộp gỗ'],['hu','Hũ sứ'],['tui','Túi & giỏ'],['giay','Hộp giấy'],['am','Kèm ấm chén']];
+const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
+const fromP=c=>{const p=c.opts.map(o=>o[2]).filter(Boolean);return p.length?`<small>từ</small> ${vnd(Math.min(...p))}`:'Liên hệ báo giá'};
+let G='set',B='all';
+$('#cats').innerHTML=GRPS.map(([k,n])=>{const cnt=C.filter(c=>c.grp===k).length;
+ return `<button data-grp="${k}" aria-pressed="${k===G}"><span class="ic">${svg(k)}${cnt?`<i>${cnt}</i>`:''}</span>${n}</button>`}).join('');
+function render(){
+ const L=C.filter(c=>c.grp===G),bx=G==='set'?BOX.filter(([k])=>k==='all'||L.some(c=>c.cat.includes(k))):[];
+ $('#boxes').innerHTML=bx.map(([k,n])=>`<button data-box="${k}" aria-pressed="${k===B}">${k==='all'?'':svg(k)}${n}</button>`).join('');
+ const V=L.filter(c=>B==='all'||c.cat.includes(B));
+ $('#grid').innerHTML=V.length?V.map(c=>`<button class="card" data-p="${c.id}" aria-label="Xem ${c.name}">
+ <span class="ph"><img src="${c.imgs[0][0]}.jpg" alt="${c.imgs[0][1]}" loading="lazy">${c.imgs[1]?`<img src="${c.imgs[1][0]}.jpg" alt="" loading="lazy">`:''}
+  ${c.cat?`<span class="tg">${c.cat.map(k=>`<span title="${BOX.find(x=>x[0]===k)[1]}">${svg(k)}</span>`).join('')}</span>`:''}<span class="more">Xem chi tiết</span></span>
+ <h3>${c.name}</h3><span class="pr">${fromP(c)}</span><span class="sub">${c.tag}</span></button>`).join('')
+ :`<div class="soon"><span class="ic">${svg(G)}</span><b>${GRPS.find(x=>x[0]===G)[1]} sắp lên kệ</b><span>Châm Trà đang chuẩn bị mục này. Bạn cần ngay, nhắn Zalo để được tư vấn.</span><a class="btn" href="#lien-he">Liên hệ</a></div>`}
+render();
+const pd=$('#pd'),pdb=$('#pd-b');
+function openP(id){const c=C.find(x=>x.id===id);if(!c)return;
+ pdb.innerHTML=`<div class="gal"><div class="main"><img src="${c.imgs[0][0]}.jpg" alt="${c.imgs[0][1]}"></div>
+  ${c.imgs.length>1?`<div class="thumbs">${c.imgs.map((m,i)=>`<button data-src="${m[0]}" data-alt="${m[1]}" aria-current="${i===0}" aria-label="Ảnh ${i+1}"><img src="${m[0]}.jpg" alt=""></button>`).join('')}</div>`:''}</div>
+ <div class="info"><span class="tag">${c.tag}</span><h3 id="pd-h">${c.name}</h3>${c.en?`<div class="en">${c.en}</div>`:''}
   <p>${c.desc}</p><ul class="spec">${c.spec.map(s=>`<li>${s}</li>`).join('')}</ul>
   <div class="opts${c.long?' long':''}">${c.opts.map(o=>`<div class="opt"><div class="n">${o[0]}${o[1]?`<small>${o[1]}</small>`:''}</div><div class="p">${vnd(o[2])}</div></div>`).join('')}</div>
   ${c.long?`<div class="note">${c.opts.length} loại trà · cuộn để xem hết</div>`:''}
-  <div class="custom">Có thể khắc tên, đổi loại trà, in logo, ảnh hoặc chữ viết tay theo yêu cầu. <a href="#dich-vu">Xem thêm</a></div>
- </div></article>`).join('');
+  <div class="custom">Có thể khắc tên, đổi loại trà, in logo, ảnh hoặc chữ viết tay theo yêu cầu.</div>
+  <div class="pd-cta"><a class="btn" href="https://zalo.me/0969371022">Hỏi Zalo Trang Nguyễn</a><a class="btn gold" href="https://zalo.me/0377518082">Zalo Thúy Hiền</a></div>
+ </div>`;
+ pd.showModal?pd.showModal():pd.setAttribute('open','');pd.scrollTop=0}
+$('#pd-x').addEventListener('click',()=>pd.close());
+pd.addEventListener('click',e=>{if(e.target===pd)pd.close()});
 
 document.addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t)return;
- if(t.dataset.f){document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',b===t));
-  let n=0;document.querySelectorAll('.col').forEach(c=>{const s=t.dataset.f==='all'||c.id===t.dataset.f;c.style.display=s?'':'none';c.classList.toggle('first',s&&!n++)});return}
+ if(t.dataset.grp){G=t.dataset.grp;B='all';document.querySelectorAll('#cats button').forEach(b=>b.setAttribute('aria-pressed',b===t));render();return}
+ if(t.dataset.box){B=t.dataset.box;render();return}
+ if(t.dataset.p){openP(t.dataset.p);return}
  if(t.dataset.src){const g=t.closest('.gal'),im=g.querySelector('.main img');im.src=''+t.dataset.src+'.jpg';im.alt=t.dataset.alt;
   g.querySelectorAll('.thumbs button').forEach(b=>b.setAttribute('aria-current',b===t))}
 });
