@@ -92,6 +92,7 @@ nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--rt)}
 /* teas */
 .teas{background:#1f3a24;color:#eef3e6}
 .teas .sec-h p{color:#c9d8bd}
+.lep{border-radius:22px;padding:clamp(18px,3vw,34px)}.lep[hidden]{display:none}.lep-h{margin:0 0 18px;color:#c9d8bd}
 .tgrp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,22px)}
 .tgrp article{background:#ffffff0d;border:1px solid #ffffff22;border-radius:16px;padding:22px}
 .tgrp h3{font-size:28px;color:#fff}
@@ -253,20 +254,19 @@ footer img{width:64px;background:#fffdf9;padding:6px;border-radius:6px}
   </div>
 </div></section>
 
-<section class="band teas" id="cac-loai-tra"><div class="wrap">
-  <div class="sec-h"><h2 style="color:#fff">Các loại trà</h2><p>Trà Châm Trà đang có, chọn được cho mọi hộp quà.</p></div>
-  <div class="tgrp" id="tgrp"></div>
-  <div class="feat" style="margin:clamp(14px,2vw,22px) 0 0">
-    <div><h3>Hồng Nhan</h3><i>Hồng trà ướp lan rừng</i><p>Hồng trà shan tuyết cổ thụ Hà Giang ướp với lan rừng, hương hoa thanh nhã, vị trà ngọt dịu. Trà giúp ôn ấm cơ thể, dưỡng khí huyết và dưỡng nhan.</p></div>
-    <div><h3>Thanh Tâm</h3><i>Ô long Mộc Châu</i><p>Trà Ô Long Mộc Châu mang hương vị thanh khiết, hương thơm tinh tế và hậu vị êm ngọt. Trà giúp thanh nhiệt, điều hòa thân thể và thư thái tinh thần.</p></div>
-  </div>
-</div></section>
-
 <section class="band" id="san-pham"><div class="wrap">
   <div class="sec-h"><h2>Bộ sưu tập</h2><p>Giá chưa gồm VAT và phí vận chuyển. Mọi hộp đều có thể đổi trà và cá nhân hóa.</p></div>
   <div class="cats" id="cats" role="group" aria-label="Lọc theo kiểu quà"></div>
   <div class="boxes" id="boxes" role="group" aria-label="Lọc theo kiểu hộp"></div>
   <div class="grid" id="grid"></div>
+  <div class="teas lep" id="cac-loai-tra" hidden>
+    <p class="lep-h">Trà Châm Trà đang có, mua lẻ theo lạng hoặc chọn cho mọi hộp quà.</p>
+  <div class="tgrp" id="tgrp"></div>
+  <div class="feat" style="margin:clamp(14px,2vw,22px) 0 0">
+    <div><h3>Hồng Nhan</h3><i>Hồng trà ướp lan rừng</i><p>Hồng trà shan tuyết cổ thụ Hà Giang ướp với lan rừng, hương hoa thanh nhã, vị trà ngọt dịu. Trà giúp ôn ấm cơ thể, dưỡng khí huyết và dưỡng nhan.</p></div>
+    <div><h3>Thanh Tâm</h3><i>Ô long Mộc Châu</i><p>Trà Ô Long Mộc Châu mang hương vị thanh khiết, hương thơm tinh tế và hậu vị êm ngọt. Trà giúp thanh nhiệt, điều hòa thân thể và thư thái tinh thần.</p></div>
+  </div>
+  </div>
   <dialog id="pd" aria-labelledby="pd-h"><button class="x" id="pd-x" aria-label="Đóng">×</button><div id="pd-b"></div></dialog>
 </div></section>
 
@@ -339,7 +339,7 @@ const C=[
   desc:'Hũ sứ trắng vẽ tranh sơn thủy với ngọn tháp và đồi xanh, nắp men xám xanh có núm, buộc tua rua nâu.',
   spec:['1 hũ sứ trắng vẽ sơn thủy','Nắp men xám xanh','Tua rua nâu'],
   opts:[['Set đơn sơn thủy','1 hũ, chọn loại trà theo ý',0]]},
- {id:'go-am-chen',grp:'set',cat:['go','am'],tab:'SET GỖ TRÀ + BỘ ẤM CHÉN',name:'SET GỖ TRÀ + BỘ ẤM CHÉN',tag:'Hộp gỗ, hũ trà, ấm và chén',
+ {id:'go-am-chen',grp:'am',cat:['go','am'],tab:'SET GỖ TRÀ + BỘ ẤM CHÉN',name:'SET GỖ TRÀ + BỘ ẤM CHÉN',tag:'Hộp gỗ, hũ trà, ấm và chén',
   imgs:[['ac-set','Hộp gỗ nâu sẫm có biểu tượng vàng, hũ trà, ấm và hai chén sứ trắng vẽ hoa mộc lan và bướm, cùng túi xách'],['ac-open','Hộp gỗ mở nắp lót nhung đỏ, đựng hũ trà, ấm và hai chén']],
   desc:'Hộp gỗ nâu sẫm gắn biểu tượng màu vàng, lót nhung đỏ, đựng một hũ trà, một ấm và hai chén sứ trắng vẽ hoa mộc lan hồng và bướm. Kèm túi xách đồng màu.',
   spec:['Hộp gỗ lót nhung đỏ','1 hũ trà','1 ấm + 2 chén','Túi xách'],
@@ -379,13 +379,14 @@ const BOX=[['all','Tất cả'],['go','Hộp gỗ'],['hu','Hũ sứ'],['tui','T�
 const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
 const fromP=c=>{const p=[...new Set(c.opts.filter(o=>!/ lẻ$/.test(o[0])).map(o=>o[2]).filter(Boolean))];return p.length?`${p.length>1?'<small>từ</small> ':''}${vnd(Math.min(...p))}`:'Liên hệ báo giá'};   // giá trên thẻ: chỉ tính giá cả hộp, bỏ các dòng lẻ
 let G='set',B='all';
-$('#cats').innerHTML=GRPS.map(([k,n])=>{const cnt=C.filter(c=>c.grp===k).length;
+$('#cats').innerHTML=GRPS.map(([k,n])=>{const cnt=k==='le'?T.reduce((n,g)=>n+g[2].length,0):C.filter(c=>c.grp===k).length;
  return `<button data-grp="${k}" aria-pressed="${k===G}"><span class="ic">${svg(k)}${cnt?`<i>${cnt}</i>`:''}</span>${n}</button>`}).join('');
 function render(){
  const L=C.filter(c=>c.grp===G),bx=G==='set'?BOX.filter(([k])=>k==='all'||L.some(c=>c.cat.includes(k))):[];
  $('#boxes').innerHTML=bx.map(([k,n])=>`<button data-box="${k}" aria-pressed="${k===B}">${k==='all'?'':svg(k)}${n}</button>`).join('');
  const V=L.filter(c=>B==='all'||c.cat.includes(B));
- $('#grid').innerHTML=V.length?V.map(c=>`<button class="card" data-p="${c.id}" aria-label="Xem ${c.name}">
+ $('#cac-loai-tra').hidden=G!=='le';
+ $('#grid').innerHTML=G==='le'?'':V.length?V.map(c=>`<button class="card" data-p="${c.id}" aria-label="Xem ${c.name}">
  <span class="ph"><img src="${c.imgs[0][0]}.jpg" alt="${c.imgs[0][1]}" loading="lazy">${c.imgs[1]?`<img src="${c.imgs[1][0]}.jpg" alt="" loading="lazy">`:''}
   ${c.cat?`<span class="tg">${c.cat.map(k=>`<span title="${BOX.find(x=>x[0]===k)[1]}">${svg(k)}</span>`).join('')}</span>`:''}<span class="more">Xem chi tiết</span></span>
  <h3>${c.name}</h3><span class="pr">${fromP(c)}</span><span class="sub">${c.tag}</span></button>`).join('')
@@ -407,6 +408,7 @@ $('#pd-x').addEventListener('click',()=>pd.close());
 pd.addEventListener('click',e=>{if(e.target===pd)pd.close()});
 
 document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href="#cac-loai-tra"]');if(a){e.preventDefault();$('#cats button[data-grp="le"]').click();$('#san-pham').scrollIntoView({behavior:'smooth'});return}
  const t=e.target.closest('button');if(!t)return;
  if(t.dataset.grp){G=t.dataset.grp;B='all';document.querySelectorAll('#cats button').forEach(b=>b.setAttribute('aria-pressed',b===t));render();return}
  if(t.dataset.box){B=t.dataset.box;render();return}
