@@ -46,21 +46,22 @@ nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--rt)}
 @media(max-width:600px){header .wrap{flex-wrap:wrap;gap:8px 12px}.hcta{margin-left:0;width:100%}.hcta .btn{flex:1;padding:0 10px;font-size:13px}}
 
 /* hero */
-.hero{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse 60% 75% at 78% 58%,#8a4a2c 0%,#62261b 45%,transparent 80%),linear-gradient(90deg,#4f0f12,#3d1512 55%,#4a1a14);color:#fbeee4;min-height:min(88vh,780px);display:flex;align-items:center}
+.hero{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,#5a1014,#6a1418 55%,#5a1014);color:#fbeee4;padding-bottom:0;padding-top:clamp(28px,4vw,56px)}
 .hero .wrap{position:relative;z-index:1;width:100%}
-.hero .txt{max-width:min(600px,44%);text-shadow:0 2px 14px #0008}
+.hero .txt{max-width:min(560px,46%);text-shadow:0 2px 12px #0007}
 .hero h1{font-size:clamp(38px,5.6vw,62px);color:#fff}
-.hero p{font-size:17px;max-width:34em;color:#f3d9c9}
-.hero .story-h{font-size:clamp(30px,4.2vw,48px);line-height:1.25;font-style:italic;font-weight:500}
-.hero .story{font-size:clamp(17px,1.6vw,20px);line-height:1.8;margin:22px 0 0}
-.hero .sign{margin:22px 0 0;font-family:"Playfair Display",serif;font-size:clamp(18px,1.8vw,22px);color:var(--gold);letter-spacing:.04em}
+.hero p{font-size:15px;max-width:34em;color:#f3d9c9}
+.hero .story-h{font-size:clamp(20px,2.2vw,30px);line-height:1.3;font-style:italic;font-weight:500}
+.hero .story{font-size:clamp(14px,1.15vw,16px);line-height:1.7;margin:12px 0 0}
+.hero .sign{margin:12px 0 0;font-family:"Playfair Display",serif;font-size:clamp(15px,1.3vw,18px);color:var(--gold);letter-spacing:.04em}
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-#herocv{position:absolute;right:0;top:50%;transform:translateY(-50%);width:min(50%,860px);aspect-ratio:3/2;z-index:0}
+#herocv{position:relative;z-index:0;display:block;width:calc(100% + 2*max(5vw,16px));margin:-15vw calc(-1*max(5vw,16px)) 0;aspect-ratio:3/2}
 
-.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:80px;background:linear-gradient(transparent,#0004);z-index:0;pointer-events:none}
-.facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:28px;font-size:14px;color:#f0cdb9}
+.facts{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:14px;font-size:13px;color:#f0cdb9}
 .facts span::before{content:"";display:inline-block;width:7px;height:7px;background:var(--gold);transform:rotate(45deg);margin-right:9px;vertical-align:2px}
-@media(max-width:900px){.hero{display:block;min-height:0;padding-top:0;background:radial-gradient(ellipse 90% 40% at 60% 22%,#8a4a2c 0%,#62261b 50%,transparent 85%),linear-gradient(180deg,#4a1a14,#4f0f12)}#herocv{position:relative;top:0;transform:none;display:block;width:calc(100% + 2*max(5vw,16px));margin:0 calc(-1*max(5vw,16px)) 8px}.hero .txt{max-width:none}}
+.hero .facts{flex-direction:column;align-items:flex-start}
+@media(max-width:1000px){#herocv{margin-top:-10vw}}
+@media(max-width:700px){.hero .txt{max-width:none}#herocv{margin-top:4px}}
 
 /* services */
 .svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,28px)}
@@ -179,14 +180,15 @@ footer img{width:64px;background:#fffdf9;padding:6px;border-radius:6px}
 </div></header>
 
 <section class="band hero" id="top">
-  <canvas id="herocv" role="img" aria-label="Tranh năm người mặc trang phục truyền thống ngồi ghế đá quanh bàn trà dưới gốc cây hoa, nâng chén trà; khói trà bay lên"></canvas>
   <div class="wrap"><div class="txt">
     <h1 class="story-h">Chén trà vơi, ta châm thêm hương vị.<br>Cuộc gặp đầy, ta gửi thêm thiện ý.</h1>
     <p class="story">Từ một chén trà nhỏ,<br>mong kết nối những tấm lòng chân thành,<br>để mỗi lần nâng chén<br>là một lần gửi trao tâm ý.</p>
     <p class="sign">CHÂM TRÀ – Châm vị, trao thiện ý.</p>
     <div class="facts"><span>Đa dạng loại trà và kiểu hộp quà</span><span>Xuất hóa đơn VAT cho doanh nghiệp</span></div>
   </div>
-</div></section>
+</div>
+  <canvas id="herocv" role="img" aria-label="Tranh năm người mặc trang phục truyền thống ngồi ghế đá quanh bàn trà, cành hoa phía trên, bụi hoa hồng bên trái, nâng chén trà; khói trà bay lên"></canvas>
+</section>
 
 <section class="band" id="dich-vu"><div class="wrap">
   <div class="sec-h"><h2>Quà theo ý bạn</h2><p>Mọi sản phẩm của Châm Trà đều có thể thay đổi theo yêu cầu, từ lớp hộp bên ngoài đến loại trà bên trong.</p></div>
@@ -343,24 +345,23 @@ document.addEventListener('click',e=>{
 });
 
 
-/* ---------- Tranh đầu trang: cây khẽ rung, khói trà bay, tay nâng chén khẽ động ---------- */
+/* ---------- Tranh đầu trang: cành hoa khẽ rung, khói trà bay, tay nâng chén khẽ động ---------- */
 {
-const hero=document.querySelector('.hero'),hc=document.getElementById('herocv'),g=hc.getContext('2d');
-const IW=1536,IH=1024,TX=504,TB=474;          // tranh 1536×1024; lớp cây cắt từ x=504, gốc cây ở y≈474
-const HANDS=[[513,415,60,50,467,453,1.1,5.2,0],[438,510,45,48,417,552,1.0,6.1,1.7],[743,400,42,58,740,455,1.2,5.6,3.1],[985,495,42,50,1020,540,1.0,6.6,4.4],[1213,560,40,52,1227,607,1.0,5.9,2.3]];
-const CUPS=[[540,383,0],[441,470,1],[750,350,2],[983,457,3],[1213,520,4],[663,590,-1],[732,621,-1]];
-const front=new Image(),tree=new Image();front.src='hero-front.webp';tree.src='hero-tree.webp';
+const hc=document.getElementById('herocv'),g=hc.getContext('2d');
+const IW=1536,IH=1024,BX=558;                 // tranh 1536×1024; lớp cành hoa cắt từ x=555, gốc ở mép phải
+const HANDS=[[555,425,58,45,513,455,1.1,5.2,0],[487,505,38,55,467,557,1.0,6.1,1.7],[797,405,40,58,787,457,1.2,5.6,3.1],[1012,488,36,50,1027,532,1.0,6.6,4.4],[1210,538,36,52,1220,585,1.0,5.9,2.3]];
+const CUPS=[[578,393,0],[490,461,1],[805,358,2],[1010,447,3],[1210,493,4],[713,577,-1],[783,603,-1]];
+const art=new Image(),br=new Image();art.src='hero-art.webp';br.src='hero-branch.webp';
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let cw=0,ch=0,dp=1,k=1,patches=[],P=[],t0=0,last=0,run=false,rq=0;
-function fit(){dp=Math.min(2,devicePixelRatio||1);cw=hc.clientWidth;ch=hc.clientHeight;hc.width=cw*dp;hc.height=ch*dp;k=cw/IW;draw(0)}
+let dp=1,k=1,patches=[],P=[],t0=0,last=0,run=false,rq=0;
+function fit(){dp=Math.min(2,devicePixelRatio||1);const cw=hc.clientWidth;hc.width=cw*dp;hc.height=hc.clientHeight*dp;k=cw/IW;draw(0)}
 function pose(h,t){const a=Math.sin(t/h[7]*6.283+h[8]);return{r:a*h[6]*Math.PI/180,y:Math.sin(t/h[7]*6.283+h[8]+.9)*1.6}}
 function mv(h,t,x,y){const p=pose(h,t),c=Math.cos(p.r),s=Math.sin(p.r),dx=x-h[4],dy=y-h[5];return[h[4]+dx*c-dy*s,h[5]+dx*s+dy*c+p.y]}
 function draw(t){
  g.setTransform(dp*k,0,0,dp*k,0,0);g.clearRect(0,0,IW,IH);
- // cây: vẽ theo từng dải ngang, càng lên cao càng rung nhiều, gốc đứng yên
- const st=12;for(let y=0;y<tree.height;y+=st){const f=Math.max(0,(TB-y)/TB)**1.6,dx=f*(Math.sin(t*1.1+y*.006)*4+Math.sin(t*2.3+y*.02)*1.2);
-  g.drawImage(tree,0,y,tree.width,Math.min(st+1,tree.height-y),TX+dx,y,tree.width,Math.min(st+1,tree.height-y))}
- g.drawImage(front,0,0,IW,IH);
+ g.drawImage(art,0,0,IW,IH);
+ // cành hoa: xoay rất nhẹ quanh gốc ở mép phải
+ {const px=BX+br.width,py=120,r=(Math.sin(t*.9)*.35+Math.sin(t*2.1)*.08)*Math.PI/180;g.save();g.translate(px,py);g.rotate(r);g.drawImage(br,-br.width,-py);g.restore()}
  HANDS.forEach((h,i)=>{const p=pose(h,t);g.save();g.translate(h[4],h[5]+p.y);g.rotate(p.r);g.translate(-h[4],-h[5]);g.drawImage(patches[i],h[0]-h[2],h[1]-h[3]);g.restore()});
  if(t-last>.05){last=t;for(const c of CUPS){if(Math.random()>(c[2]<0?.35:.3))continue;let [x,y]=c;if(c[2]>=0)[x,y]=mv(HANDS[c[2]],t,x,y);
   P.push({x:x+(Math.random()-.5)*10,y,born:t,life:2.6+Math.random()*2,rise:70+Math.random()*80,sw:5+Math.random()*9,ph:t*.8+Math.random()*.6,r0:2+Math.random()*2})}}
@@ -372,11 +373,11 @@ function start(){if(run||still)return;run=true;t0=performance.now();last=0;rq=re
 function stop(){run=false;cancelAnimationFrame(rq)}
 let n=0;const ready=()=>{if(++n<2)return;
  patches=HANDS.map(h=>{const [cx,cy,rx,ry]=h,w=rx*2,hh=ry*2,p=document.createElement('canvas');p.width=w;p.height=hh;const q=p.getContext('2d');
-  q.drawImage(front,cx-rx,cy-ry,w,hh,0,0,w,hh);q.globalCompositeOperation='destination-in';q.save();q.translate(rx,ry);q.scale(1,ry/rx);
+  q.drawImage(art,cx-rx,cy-ry,w,hh,0,0,w,hh);q.globalCompositeOperation='destination-in';q.save();q.translate(rx,ry);q.scale(1,ry/rx);
   const m=q.createRadialGradient(0,0,0,0,0,rx);m.addColorStop(0,'#000');m.addColorStop(.72,'#000');m.addColorStop(1,'#0000');q.fillStyle=m;q.fillRect(-rx,-rx,w,w);q.restore();return p});
  fit();new IntersectionObserver(e=>{e[0].isIntersecting?start():stop()}).observe(hc);
  let rt=0;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(fit,100)}).observe(hc)};
-for(const im of [front,tree])im.complete&&im.naturalWidth?ready():im.addEventListener('load',ready,{once:true});
+for(const im of [art,br])im.complete&&im.naturalWidth?ready():im.addEventListener('load',ready,{once:true});
 }
 
 /* ---------- Nhạc nền: file nhac-nen.mp3, lặp lại ---------- */
