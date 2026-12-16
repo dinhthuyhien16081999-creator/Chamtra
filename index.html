@@ -65,15 +65,16 @@ nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--rt)}
 
 /* services */
 .svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,28px)}
-.svc article{position:relative;border-radius:20px;overflow:hidden;min-height:360px;display:flex;align-items:flex-end;color:#fff;background:#3a0d10}
-.svc article img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.svc article::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 25%,#2a070acc 70%,#2a070af2)}
-.svc .tx{position:relative;z-index:1;padding:clamp(20px,3vw,32px)}
+.svc article{position:relative;border-radius:20px;overflow:hidden;min-height:0;display:flex;flex-direction:column;gap:14px;padding:clamp(20px,3vw,32px);color:#fff;background:linear-gradient(150deg,#7a1218,#4a0c10)}
+.svc .si{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#ffffff14;border:1.5px solid #d6a84b88;color:var(--gold)}
+.svc .si svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+.svc .tx{position:relative;z-index:1}
 .svc h3{font-size:clamp(26px,3vw,34px);margin-bottom:8px}
 .svc p{margin:0 0 12px;color:#f5e0d4;max-width:30em}
 .svc ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}
 .svc li{font-size:13px;padding:4px 11px;border-radius:99px;background:#ffffff1f;border:1px solid #ffffff38}
-@media(max-width:760px){.svc{grid-template-columns:1fr}.svc article{min-height:320px}}
+@media(max-width:760px){.svc{grid-template-columns:1fr}}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:clamp(28px,4vw,48px);border-top:2px solid var(--gold)}
 .steps div{padding:18px 18px 0 0}
 .steps b{display:block;font-family:"Playfair Display",serif;font-size:20px;color:var(--rt);margin-bottom:4px}
@@ -228,10 +229,10 @@ footer img{width:64px;background:#fffdf9;padding:6px;border-radius:6px}
 <section class="band" id="dich-vu"><div class="wrap">
   <div class="sec-h"><h2>Quà theo ý bạn</h2><p>Mọi sản phẩm của Châm Trà đều có thể thay đổi theo yêu cầu, từ lớp hộp bên ngoài đến loại trà bên trong.</p></div>
   <div class="svc">
-    <article><img src="sen-ribbon.jpg" alt="Hộp gỗ nắp sen thắt nơ" loading="lazy"><div class="tx"><h3>Thiết kế quà tặng</h3><p>Lên set quà theo ngân sách và dịp tặng của bạn, chọn kiểu hộp phù hợp.</p><ul><li>Hộp gỗ</li><li>Hộp giấy</li><li>Hộp sơn mài</li><li>Hũ sứ</li><li>Hũ thiếc</li><li>Túi mây</li></ul></div></article>
-    <article><img src="custom-jar.jpg" alt="Hũ sứ in chữ Tri ân Thầy Cô" loading="lazy"><div class="tx"><h3>Khắc chữ, in ấn</h3><p>Khắc tên người nhận, lời chúc; in hình ảnh và chữ viết tay của bạn lên hộp, hũ.</p><ul><li>Khắc tên</li><li>Lời chúc</li><li>In ảnh</li><li>Chữ viết tay</li></ul></div></article>
-    <article><img src="vm-open.jpg" alt="Hũ sứ Vân Mây mở nắp đựng trà" loading="lazy"><div class="tx"><h3>Chọn loại trà</h3><p>Đổi loại trà trong bất kỳ hộp nào theo khẩu vị người nhận, từ hồng trà, bạch trà đến ô long.</p><ul><li>Hồng trà</li><li>Diệp trà</li><li>Bạch trà</li><li>Ô long</li><li>Phổ nhĩ</li><li>Trà ướp sen</li></ul></div></article>
-    <article><img src="stamp.jpg" alt="Con dấu Châm Trà đóng trên giấy" loading="lazy"><div class="tx"><h3>Dấu ấn doanh nghiệp</h3><p>In logo, tên công ty và thông điệp thương hiệu lên quà tặng đối tác, khách hàng, nhân viên.</p><ul><li>Logo</li><li>Tên công ty</li><li>Thông điệp</li><li>Hóa đơn VAT</li></ul></div></article>
+    <article><span class="si"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="9" width="17" height="11" rx="1"/><path d="M2.5 6.5h19V9h-19z"/><path d="M12 6.5V20"/><path d="M12 6.5C10 3 7 3.5 7.5 5.5s3.5 1 4.5 1M12 6.5c2-3.5 5-3 4.5-1s-3.5 1-4.5 1"/></svg></span><div class="tx"><h3>Thiết kế quà tặng</h3><p>Lên set quà theo ngân sách và dịp tặng của bạn, chọn kiểu hộp phù hợp.</p><ul><li>Hộp gỗ</li><li>Hộp giấy</li><li>Hộp sơn mài</li><li>Hũ sứ</li><li>Hũ thiếc</li><li>Túi mây</li></ul></div></article>
+    <article><span class="si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l3.5-1L19 7.5a2.1 2.1 0 0 0-3-3L4.5 16z"/><path d="M14.5 6 18 9.5"/><path d="M13 20h7"/></svg></span><div class="tx"><h3>Khắc chữ, in ấn</h3><p>Khắc tên người nhận, lời chúc; in hình ảnh và chữ viết tay của bạn lên hộp, hũ.</p><ul><li>Khắc tên</li><li>Lời chúc</li><li>In ảnh</li><li>Chữ viết tay</li></ul></div></article>
+    <article><span class="si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-4.5-2-7-6-7-10.5C5 6 8 3.5 12 3c4 .5 7 3 7 7.5 0 4.5-2.5 8.5-7 10.5z"/><path d="M12 21V8M12 12l-3-2.5M12 15.5l3.5-3"/></svg></span><div class="tx"><h3>Chọn loại trà</h3><p>Đổi loại trà trong bất kỳ hộp nào theo khẩu vị người nhận, từ hồng trà, bạch trà đến ô long.</p><ul><li>Hồng trà</li><li>Diệp trà</li><li>Bạch trà</li><li>Ô long</li><li>Phổ nhĩ</li><li>Trà ướp sen</li></ul></div></article>
+    <article><span class="si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v6l2 2v3H7v-3l2-2z"/><path d="M5 17h14v3H5z"/></svg></span><div class="tx"><h3>Dấu ấn doanh nghiệp</h3><p>In logo, tên công ty và thông điệp thương hiệu lên quà tặng đối tác, khách hàng, nhân viên.</p><ul><li>Logo</li><li>Tên công ty</li><li>Thông điệp</li><li>Hóa đơn VAT</li></ul></div></article>
   </div>
   <div class="steps">
     <div><b>Chọn hộp</b><span>Từ bộ sưu tập hoặc kiểu hộp bạn muốn</span></div>
