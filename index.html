@@ -157,15 +157,6 @@ footer img{width:64px;background:#fffdf9;padding:6px;border-radius:6px}
 .demo{font-size:13px;color:#c9a89b}
 
 /* music + leaves */
-.scene{position:relative;background:#3b1210;overflow:hidden}
-.scene svg{display:block;width:100%;height:clamp(320px,46vw,560px)}
-.scene-tx{position:absolute;left:max(5vw,16px);top:clamp(20px,5vw,56px);max-width:min(440px,60%);color:#fbeee4}
-.scene-tx h2{font-size:clamp(28px,4vw,48px);color:#fff}
-.scene-tx p{margin:8px 0 0;color:#f0d3c2}
-.stm path{animation:rise 4.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%;opacity:0}
-@keyframes rise{0%{opacity:0;transform:translateY(20px) scaleX(.8)}30%{opacity:.85}100%{opacity:0;transform:translateY(-60px) scaleX(1.25)}}
-@media(max-width:600px){.scene-tx{position:static;padding:24px 16px 0;max-width:none}}
-@media(prefers-reduced-motion:reduce){.stm path{animation:none;opacity:.5}}
 #leaves{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:15}
 .music{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:30;display:flex;align-items:center;gap:8px;min-height:48px;padding:0 16px 0 12px;border-radius:999px;border:0;background:#2a0b0d;color:#fbe9df;box-shadow:0 8px 24px #0005;font-size:14px}
 .music svg{width:22px;height:22px}
@@ -223,75 +214,6 @@ footer img{width:64px;background:#fffdf9;padding:6px;border-radius:6px}
     <div><b>Set theo ngân sách</b><span>In ấn theo yêu cầu</span></div>
   </div>
 </div></section>
-
-<section class="scene" aria-label="Bàn trà">
- <svg viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Bàn trà gỗ với ấm trà, ba chén trà nóng bốc khói và khay trà khô">
-  <defs>
-   <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b1210"/><stop offset="1" stop-color="#5a1c16"/></linearGradient>
-   <radialGradient id="glow" cx=".72" cy=".25" r=".55"><stop offset="0" stop-color="#f3c98a" stop-opacity=".55"/><stop offset="1" stop-color="#f3c98a" stop-opacity="0"/></radialGradient>
-   <linearGradient id="top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5a34"/><stop offset="1" stop-color="#5e3a1f"/></linearGradient>
-   <linearGradient id="clay" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9b4a2a"/><stop offset="1" stop-color="#4e1f10"/></linearGradient>
-   <linearGradient id="por" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fffaf2"/><stop offset="1" stop-color="#d9cfc2"/></linearGradient>
-   <radialGradient id="tea" cx=".4" cy=".4" r=".7"><stop offset="0" stop-color="#e0902e"/><stop offset="1" stop-color="#9a4a12"/></radialGradient>
-   <linearGradient id="steam" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-<symbol id="cupS" overflow="visible">  <g id="cup"><ellipse cx="0" cy="44" rx="48" ry="9" fill="#1e0b05" opacity=".4"/>
-   <path d="M-44 0h88c-4 30-20 44-44 44s-40-14-44-44z" fill="url(#por)"/>
-   <path d="M-44 0c4 28 20 42 44 44-30-6-38-22-40-44z" fill="#fff" opacity=".7"/>
-   <ellipse cx="0" cy="0" rx="44" ry="10" fill="#efe6da"/><ellipse cx="0" cy="1" rx="38" ry="7.5" fill="url(#tea)"/>
-   <path d="M-10 37h20" stroke="#9e1b22" stroke-width="2.5"/></g>
-</symbol>
-  </defs>
-  <rect width="1200" height="560" fill="url(#wall)"/>
-  <!-- window with lattice -->
-  <g opacity=".9"><rect x="760" y="40" width="300" height="230" rx="6" fill="#f1cf98" opacity=".35"/>
-   <path d="M760 117h300M760 194h300M860 40v230M960 40v230" stroke="#3b1210" stroke-width="10"/>
-   <rect x="760" y="40" width="300" height="230" rx="6" fill="none" stroke="#2a0b0a" stroke-width="14"/></g>
-  <rect width="1200" height="560" fill="url(#glow)"/>
-  <!-- plant -->
-  <g transform="translate(905 65) scale(.8)"><ellipse cx="190" cy="300" rx="50" ry="10" fill="#2a0b0a" opacity=".5"/>
-   <path d="M160 250h60l-8 50h-44z" fill="#6b3a24"/><path d="M160 250h60l-2 10h-56z" fill="#8a5034"/>
-   <path d="M190 250C185 200 150 170 120 160M190 250c5-60 40-90 75-95M190 250c0-50-5-90 5-120" stroke="#3d2a14" stroke-width="5" fill="none"/>
-   <g fill="#5f8a36"><ellipse cx="120" cy="155" rx="34" ry="16"/><ellipse cx="268" cy="150" rx="38" ry="17"/><ellipse cx="196" cy="125" rx="32" ry="15"/><ellipse cx="150" cy="190" rx="22" ry="10"/></g>
-   <g fill="#7ea44b"><ellipse cx="112" cy="150" rx="18" ry="8"/><ellipse cx="260" cy="144" rx="20" ry="8"/><ellipse cx="190" cy="120" rx="16" ry="7"/></g></g>
-  <!-- table -->
-  <path d="M0 330 L1200 300 L1200 560 L0 560Z" fill="url(#top)"/>
-  <path d="M0 330 L1200 300" stroke="#b07c4e" stroke-width="3" opacity=".7"/>
-  <g stroke="#4a2c16" stroke-width="2" opacity=".35" fill="none"><path d="M0 380C300 372 700 360 1200 352"/><path d="M0 440C400 430 800 420 1200 412"/><path d="M0 500C350 492 750 482 1200 474"/></g>
-  <!-- tea tray with dry leaves -->
-  <g transform="translate(880 430)"><ellipse rx="150" ry="34" fill="#2a160a" opacity=".45" transform="translate(6 14)"/>
-   <ellipse rx="150" ry="34" fill="#a8763f"/><ellipse rx="134" ry="26" fill="#8a5c2e"/>
-   <g fill="#5b6b28"><path d="M-80 -4c20-12 40-8 46 0-14 8-32 10-46 0z"/><path d="M-30 6c18-14 40-10 44-2-12 10-32 12-44 2z"/><path d="M20 -8c20-10 38-4 42 4-16 6-30 6-42-4z"/><path d="M60 8c14-10 32-8 36 0-12 6-26 8-36 0z"/><path d="M-60 12c14-8 30-6 32 2-10 6-24 6-32-2z"/></g>
-   <g fill="#3f4c1a"><path d="M-10 -10c12-8 24-6 28 0-10 4-20 6-28 0z"/><path d="M40 14c10-6 22-4 24 2-8 4-18 4-24-2z"/></g></g>
-  <!-- teapot -->
-  <g transform="translate(470 300)">
-   <ellipse cx="10" cy="150" rx="150" ry="22" fill="#1e0b05" opacity=".45"/>
-   <path d="M120 70c60-20 70 60 20 80" fill="none" stroke="#5a2412" stroke-width="18" stroke-linecap="round"/>
-   <path d="M-110 85c-50-10-80-55-95-80l18-6c18 24 40 50 80 58z" fill="#6e2d16"/>
-   <path d="M-205 5l18-6 6 8-18 6z" fill="#4e1f10"/>
-   <ellipse cx="0" cy="95" rx="130" ry="62" fill="url(#clay)"/>
-   <path d="M-120 95a130 62 0 0 0 240 0" fill="#3d1709" opacity=".45"/>
-   <ellipse cx="-50" cy="72" rx="45" ry="16" fill="#e5a07a" opacity=".35"/>
-   <ellipse cx="0" cy="40" rx="62" ry="12" fill="#5a2412"/>
-   <path d="M-52 40c0-24 104-24 104 0" fill="#7c3519"/>
-   <ellipse cx="0" cy="20" rx="12" ry="8" fill="#5a2412"/><ellipse cx="-3" cy="17" rx="5" ry="3" fill="#c07a55" opacity=".6"/>
-  </g>
-  <!-- cups -->
-  <use href="#cupS" transform="translate(700 420)"/>
-  <use href="#cupS" transform="translate(300 450) scale(1.05)"/>
-  <use href="#cupS" transform="translate(150 410) scale(.9)"/>
-  <!-- steam -->
-  <g fill="none" stroke="url(#steam)" stroke-linecap="round" class="stm">
-   <path d="M282 300c-16 30 16 50 0 80s16 50 0 70" stroke-width="7"/>
-   <path d="M700 270c-14 30 14 50 0 80s14 50 0 70" stroke-width="7" style="animation-delay:-1.4s"/>
-   <path d="M150 270c-12 28 12 46 0 74s12 46 0 66" stroke-width="6" style="animation-delay:-2.6s"/>
-   <path d="M266 305c-10 26 10 44 0 70" stroke-width="4" style="animation-delay:-.7s"/>
-   <path d="M468 230c-12 24 12 40 0 60s12 20 0 30" stroke-width="6" style="animation-delay:-1s"/>
-   <path d="M258 240c-10 22 10 36 0 56" stroke-width="5" style="animation-delay:-3s"/>
-   <path d="M286 250c-18 26 14 44 -4 70s14 40 0 60" stroke-width="7" style="animation-delay:-2s"/>
-  </g>
- </svg>
- <div class="scene-tx"><h2>Mời bạn một chén trà</h2><p>Châm Trà: trà ngon cho bàn trà nhà bạn và cho những món quà ý nghĩa.</p></div>
-</section>
 
 <section class="band teas" id="cac-loai-tra"><div class="wrap">
   <div class="sec-h"><h2 style="color:#fff">Các loại trà</h2><p>Trà Châm Trà đang có, chọn được cho mọi hộp quà.</p></div>
