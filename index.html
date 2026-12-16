@@ -107,6 +107,7 @@ nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--rt)}
 
 /* collections */
 .chips{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
+@media(min-width:700px){.chips{flex-wrap:wrap;overflow:visible}}
 .chips button{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
 .chips button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
 .col{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);padding-block:clamp(32px,4vw,56px);border-top:1px solid var(--line)}
@@ -360,6 +361,11 @@ const C=[
   en:'Ha Giang ancient snow shan black tea with wild orchids · Moc Chau oolong tea',
   spec:['Hộp nam châm đỏ cam','Zip đỏ: Hồng Nhan','Zip vàng: Thanh Tâm','20 zip / hộp'],
   opts:[['Hồng Nhan','Hồng trà ướp lan rừng · 20 zip × 10g',1090000],['Thanh Tâm','Ô long Thanh Tâm · 20 zip × 8g',790000],['Set mix Hồng Nhan + Thanh Tâm','20 zip',990000],['Hồng Nhan lẻ','1 zip 10g',50000],['Thanh Tâm lẻ','1 zip 8g',35000]]},
+ {id:'go-doi',tab:'SET GỖ ĐÔI',name:'SET GỖ ĐÔI',tag:'Hộp gỗ, hai hũ sứ men rạn',
+  imgs:[['gd-box','Hộp gỗ nâu sẫm có khóa, hai hũ sứ men rạn xanh ngọc và túi xách'],['gd-open','Hộp gỗ mở nắp, hai hũ sứ nằm trên lót nỉ xám'],['gd-jars','Hai hũ sứ viết tay Hồng Trà và Diệp Trà Shan tuyết cổ thụ Suối Giàng'],['gd-card','Thiệp và tờ giới thiệu các loại trà kèm theo set']],
+  desc:'Hộp gỗ đựng hai hũ sứ men rạn xanh ngọc nắp kim loại, kèm túi xách. Tên trà có thể viết tay lên hũ, ví dụ Hồng Trà và Diệp Trà Shan tuyết cổ thụ Suối Giàng.',
+  spec:['Hộp gỗ có khóa','2 hũ sứ men rạn','Túi xách','Thiệp + tờ giới thiệu trà'],
+  opts:[['Set gỗ đôi','2 hũ, chọn loại trà theo ý',0]]},
  {id:'hu-su',tab:'SET GẤM ĐÔI VẼ SEN',name:'SET GẤM ĐÔI VẼ SEN',tag:'Quà cá nhân hóa',
   imgs:[['custom-jar','Hai hũ sứ in chữ Tri ân Thầy Cô và hoa sen, đặt trước túi vải quai tre']],
   desc:'Hũ sứ in tên, lời chúc, hình ảnh hoặc dấu ấn của doanh nghiệp, tập thể, đựng loại trà bạn chọn. Phù hợp quà tri ân thầy cô, đối tác, khách hàng.',
