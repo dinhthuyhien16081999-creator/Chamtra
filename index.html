@@ -46,7 +46,7 @@ nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--rt)}
 @media(max-width:600px){header .wrap{flex-wrap:wrap;gap:8px 12px}.hcta{margin-left:0;width:100%}.hcta .btn{flex:1;padding:0 10px;font-size:13px}}
 
 /* hero */
-.hero{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,#5a1014,#6a1418 55%,#5a1014);color:#fbeee4;padding-bottom:0;padding-top:clamp(28px,4vw,56px)}
+.hero{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,#5a1014,#6a1418 55%,#5a1014);color:#fbeee4;min-height:min(88vh,780px);padding-top:clamp(28px,4vw,56px)}
 .hero .wrap{position:relative;z-index:1;width:100%}
 .hero .txt{max-width:min(560px,46%);text-shadow:0 2px 12px #0007}
 .hero h1{font-size:clamp(38px,5.6vw,62px);color:#fff}
@@ -55,13 +55,13 @@ nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--rt)}
 .hero .story{font-size:clamp(14px,1.15vw,16px);line-height:1.7;margin:12px 0 0}
 .hero .sign{margin:12px 0 0;font-family:"Playfair Display",serif;font-size:clamp(15px,1.3vw,18px);color:var(--gold);letter-spacing:.04em}
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-#herocv{position:relative;z-index:0;display:block;width:calc(100% + 2*max(5vw,16px));margin:-15vw calc(-1*max(5vw,16px)) 0;aspect-ratio:3/2}
+#herocv{position:absolute;z-index:0;top:0;right:0;height:100%;aspect-ratio:3/2;display:block}
 
 .facts{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:14px;font-size:13px;color:#f0cdb9}
 .facts span::before{content:"";display:inline-block;width:7px;height:7px;background:var(--gold);transform:rotate(45deg);margin-right:9px;vertical-align:2px}
 .hero .facts{flex-direction:column;align-items:flex-start}
-@media(max-width:1000px){#herocv{margin-top:-10vw}}
-@media(max-width:700px){.hero .txt{max-width:none}#herocv{margin-top:4px}}
+
+@media(max-width:700px){.hero{min-height:0;padding-bottom:0}.hero .txt{max-width:none}#herocv{position:relative;height:auto;width:calc(100% + 2*max(5vw,16px));margin:8px calc(-1*max(5vw,16px)) 0}}
 
 /* services */
 .svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,28px)}
@@ -354,7 +354,7 @@ const CUPS=[[578,393,0],[490,461,1],[805,358,2],[1010,447,3],[1210,493,4],[713,5
 const art=new Image(),br=new Image();art.src='hero-art.webp';br.src='hero-branch.webp';
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let dp=1,k=1,patches=[],P=[],t0=0,last=0,run=false,rq=0;
-function fit(){dp=Math.min(2,devicePixelRatio||1);const cw=hc.clientWidth;hc.width=cw*dp;hc.height=hc.clientHeight*dp;k=cw/IW;draw(0)}
+function fit(){dp=Math.min(2,devicePixelRatio||1);const cw=hc.clientWidth;if(!cw)return;hc.width=cw*dp;hc.height=hc.clientHeight*dp;k=cw/IW;draw(0)}
 function pose(h,t){const a=Math.sin(t/h[7]*6.283+h[8]);return{r:a*h[6]*Math.PI/180,y:Math.sin(t/h[7]*6.283+h[8]+.9)*1.6}}
 function mv(h,t,x,y){const p=pose(h,t),c=Math.cos(p.r),s=Math.sin(p.r),dx=x-h[4],dy=y-h[5];return[h[4]+dx*c-dy*s,h[5]+dx*s+dy*c+p.y]}
 function draw(t){
