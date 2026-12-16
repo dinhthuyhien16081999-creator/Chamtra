@@ -35,23 +35,31 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
 header .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:none}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Playfair Display",serif;font-size:20px;font-weight:700;color:var(--rt)}
 .brand img{width:42px}
+.brand span{display:flex;flex-direction:column;line-height:1.1}
+.brand small{font-family:"Be Vietnam Pro",sans-serif;font-size:12px;font-weight:500;font-style:italic;color:var(--gold2);letter-spacing:.02em;margin-top:2px}
 nav{display:flex;gap:22px;margin-left:auto;font-size:15px}
 nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--rt)}
-.hcta{flex:none}
+.hcta{flex:none;display:flex;gap:8px}
+.hcta .btn{min-height:40px;padding:0 16px;font-size:14px}
+.hcta .ghost{color:var(--rt)}
 @media(max-width:860px){nav{display:none}.hcta{margin-left:auto}}
+@media(max-width:600px){header .wrap{flex-wrap:wrap;gap:8px 12px}.hcta{margin-left:0;width:100%}.hcta .btn{flex:1;padding:0 10px;font-size:13px}}
 
 /* hero */
 .hero{background:radial-gradient(ellipse at 75% 40%,#b0262c,var(--deep) 70%);color:#fbeee4}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
 .hero h1{font-size:clamp(38px,5.6vw,62px);color:#fff}
 .hero p{font-size:17px;max-width:34em;color:#f3d9c9}
+.hero .story-h{font-size:clamp(30px,4.2vw,48px);line-height:1.25;font-style:italic;font-weight:500}
+.hero .story{font-size:clamp(17px,1.6vw,20px);line-height:1.8;margin:22px 0 0}
+.hero .sign{margin:22px 0 0;font-family:"Playfair Display",serif;font-size:clamp(18px,1.8vw,22px);color:var(--gold);letter-spacing:.04em}
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-.hero .ph{position:relative;aspect-ratio:1/1;border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -20px #000a}
+.hero .ph{position:relative;aspect-ratio:3/4;max-width:520px;justify-self:center;width:100%;border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -20px #000a}
 .hero .ph img{width:100%;height:100%;object-fit:cover}
 .hero .ph .seal{position:absolute;left:16px;bottom:16px;background:#fffdf9;padding:10px;border-radius:8px;width:84px;height:auto}
 .facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:28px;font-size:14px;color:#f0cdb9}
 .facts span::before{content:"";display:inline-block;width:7px;height:7px;background:var(--gold);transform:rotate(45deg);margin-right:9px;vertical-align:2px}
-@media(max-width:800px){.hero .wrap{grid-template-columns:1fr}.hero .ph{aspect-ratio:4/3}}
+@media(max-width:800px){.hero .wrap{grid-template-columns:1fr}.hero .ph{max-width:420px}}
 
 /* services */
 .svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,28px)}
@@ -106,11 +114,11 @@ nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--rt)}
 .col.flip .gal{order:2}
 @media(max-width:860px){.col{grid-template-columns:1fr}.col.flip .gal{order:0}}
 .gal .main{aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:var(--soft)}
-.gal .main img{width:100%;height:100%;object-fit:cover}
+.gal .main img{width:100%;height:100%;object-fit:contain}
 .thumbs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:10px;padding-bottom:4px}
 .thumbs button{flex:none;width:76px;height:76px;padding:0;border-radius:10px;overflow:hidden;border:2px solid transparent;background:none;scroll-snap-align:start}
 .thumbs button[aria-current=true]{border-color:var(--red)}
-.thumbs img{width:100%;height:100%;object-fit:cover}
+.thumbs img{width:100%;height:100%;object-fit:contain;background:var(--soft)}
 .info .tag{display:inline-block;font-size:13px;color:var(--gold2);font-weight:600;margin-bottom:8px}
 .info h3{font-size:clamp(28px,3.4vw,40px);color:var(--rt)}
 .info .en{font-style:italic;color:var(--mute);font-size:15px;margin-top:4px}
@@ -139,6 +147,8 @@ nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--rt)}
 @media(max-width:760px){.biz{grid-template-columns:1fr}.biz img{max-width:320px}}
 .row2{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 
+.closing{background:var(--soft);text-align:center}.closing .wrap{max-width:760px}
+.closing h2{font-size:clamp(30px,4.2vw,46px);color:var(--rt)}.closing p{color:var(--mute);margin:16px auto 0}.closing .row2{justify-content:center}.closing .ghost{color:var(--rt)}
 footer{background:#2a0b0d;color:#e7cfc2;font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
 footer img{width:64px;background:#fffdf9;padding:6px;border-radius:6px}
@@ -170,16 +180,16 @@ footer img{width:64px;background:#fffdf9;padding:6px;border-radius:6px}
 <body>
 <canvas id="leaves" aria-hidden="true"></canvas>
 <header><div class="wrap">
-  <a class="brand" href="#top"><img src="logo.png" alt="Logo Châm Trà">Châm Trà</a>
-  <nav><a href="#dich-vu">Quà theo ý bạn</a><a href="#cac-loai-tra">Các loại trà</a><a href="#san-pham">Bộ sưu tập</a><a href="#doanh-nghiep">Doanh nghiệp</a></nav>
-  <a class="btn hcta" href="#lien-he">Liên hệ</a>
+  <a class="brand" href="#top"><img src="logo.png" alt="Logo Châm Trà"><span>Châm Trà<small>Châm vị, trao thiện ý</small></span></a>
+  <nav><a href="#cac-loai-tra">Các loại trà</a><a href="#doanh-nghiep">Doanh nghiệp</a><a href="#lien-he">Liên hệ</a></nav>
+  <div class="hcta"><a class="btn gold" href="#dich-vu">Xem cách thiết kế quà</a><a class="btn ghost" href="#san-pham">Bộ sưu tập</a></div>
 </div></header>
 
 <section class="band hero" id="top"><div class="wrap">
   <div>
-    <h1>Món quà trà mang dấu ấn của riêng bạn</h1>
-    <p>Châm Trà thiết kế hộp quà theo ý bạn: chọn kiểu hộp, chọn loại trà, khắc tên, in logo, in ảnh hay chữ viết tay. Trà từ Hà Giang, Suối Giàng, Mộc Châu, Tân Cương, để biếu Tết, tri ân thầy cô, đối tác và khách hàng.</p>
-    <div class="cta"><a class="btn gold" href="#dich-vu">Xem cách thiết kế quà</a><a class="btn ghost" href="#san-pham">Bộ sưu tập</a></div>
+    <h1 class="story-h">Chén trà vơi, ta châm thêm hương vị.<br>Cuộc gặp đầy, ta gửi thêm thiện ý.</h1>
+    <p class="story">Từ một chén trà nhỏ,<br>mong kết nối những tấm lòng chân thành,<br>để mỗi lần nâng chén<br>là một lần gửi trao tâm ý.</p>
+    <p class="sign">CHÂM TRÀ – Châm vị, trao thiện ý.</p>
     <div class="facts"><span>Đa dạng loại trà và kiểu hộp quà</span><span>Xuất hóa đơn VAT cho doanh nghiệp</span></div>
   </div>
   <div class="ph"><img src="q-set.jpg" alt="Hộp Trà Quýt: hộp da cam có quai xách, hũ sứ cam và quả quýt bọc giấy đóng dấu Châm Trà"><img class="seal" src="logo.png" alt=""></div>
@@ -312,6 +322,12 @@ footer img{width:64px;background:#fffdf9;padding:6px;border-radius:6px}
   </div>
 </div></section>
 
+<section class="band closing"><div class="wrap">
+  <h2>Món quà trà mang dấu ấn của riêng bạn</h2>
+  <p>Châm Trà thiết kế hộp quà theo ý bạn: chọn kiểu hộp, chọn loại trà, khắc tên, in logo, in ảnh hay chữ viết tay. Trà từ Hà Giang, Suối Giàng, Mộc Châu, Tân Cương, để biếu Tết, tri ân thầy cô, đối tác và khách hàng.</p>
+  <div class="row2"><a class="btn" href="#dich-vu">Xem cách thiết kế quà</a><a class="btn ghost" href="#san-pham">Bộ sưu tập</a></div>
+</div></section>
+
 <footer class="band" id="lien-he"><div class="wrap">
   <div style="display:flex;gap:14px;align-items:center"><img src="logo.png" alt="Logo Châm Trà"><div><b style="font-family:'Playfair Display',serif;font-size:22px;color:#fff">Châm Trà</b><br>Hotline / Zalo:<br>Trang Nguyễn <a href="tel:0969371022">0969371022</a><br>Thúy Hiền <a href="tel:0377518082">0377518082</a></div></div>
   <div class="row2" style="margin:0"><a class="btn gold" href="https://zalo.me/0969371022">Zalo Trang Nguyễn</a><a class="btn gold" href="https://zalo.me/0377518082">Zalo Thúy Hiền</a></div>
@@ -323,32 +339,32 @@ footer img{width:64px;background:#fffdf9;padding:6px;border-radius:6px}
 <script>
 {
 const C=[
- {id:'tra-quyt',tab:'Trà Quýt',name:'Hộp Trà Quýt',tag:'Hồng trà quýt Hà Giang',
+ {id:'tra-quyt',tab:'SET TRÀ QUÝT',name:'SET TRÀ QUÝT',tag:'Hồng trà quýt Hà Giang',
   imgs:[['q-case','Hộp da cam có quai xách và hũ sứ Hồng Trà Quýt'],['q-jar','Hũ sứ cam vẽ cành quýt, chữ Hồng Trà Quýt'],['q-fruit','Quả quýt nhồi hồng trà và quả bọc giấy đóng dấu'],['q-many','Những quả trà quýt bọc giấy trắng in dấu đỏ Châm Trà'],['q-open','Hộp da mở cùng hũ sứ và trà quýt'],['q-set','Bộ quà Trà Quýt đầy đủ']],
   desc:'Hồng trà Hà Giang trong vỏ quýt. Mỗi quả được bọc giấy trắng in dấu son Châm Trà, xếp trong hũ sứ cam, đặt trong hộp da cam có quai xách.',
   spec:['Hộp da cam có quai xách','Hũ sứ cam nhập khẩu chính ngạch','20 quả / hộp'],
   opts:[['Hộp Trà Quýt','Trọn hộp 20 quả',1600000],['Trà quýt lẻ','1 quả',35000]]},
- {id:'van-may',tab:'Vân Mây',name:'Hộp Trà Sứ Vân Mây',tag:'Túi mây và hũ sứ',
+ {id:'van-may',tab:'SET SỨ TRẮNG VÂN MÂY',name:'SET SỨ TRẮNG VÂN MÂY',tag:'Túi mây và hũ sứ',
   imgs:[['vm-bag','Túi mây kèm hũ sứ trắng'],['vm-jar','Hũ sứ trắng chạm nổi hoa văn mây'],['vm-open','Hũ sứ Vân Mây mở nắp bên túi mây']],
   desc:'Túi mây xách cùng một hũ sứ trắng chạm nổi hoa văn mây. Chọn 1 trong 16 loại trà, kèm hướng dẫn sử dụng và tờ giới thiệu trà.',
   spec:['Túi mây + 1 hũ sứ','100g / hũ (bạch trà 60g)','Kèm hướng dẫn và tờ giới thiệu'],long:1,
   opts:[['Diệp trà Sùng Đô','',910000],['Hồng trà Sùng Đô','',950000],['Phổ nhĩ sống Sùng Đô','',935000],['Diệp trà Suối Giàng 1 lá','',1050000],['Diệp trà Suối Giàng 2 lá','',930000],['Hồng trà Suối Giàng','',1050000],['Bạch trà Suối Giàng','60g',1280000],['Trà móng rồng Hà Giang','',1350000],['Bạch trà Hà Giang','60g',1070000],['Hồng trà Hà Giang','',1220000],['Diệp trà chốt đỉnh 1 tôm 2 lá Hà Giang','',950000],['Đông Phương Mỹ Nhân','',1150000],['Ô long kim tuyên','',885000],['Ô long tứ quý','',950000],['Ô long thanh tâm','',1000000],['Ô long đỏ thanh tâm','',1000000]]},
- {id:'hop-sen',tab:'Hộp Sen',name:'Hộp Sen 20×20',tag:'Hộp gỗ nắp sen',
+ {id:'hop-sen',tab:'HỘP SEN XANH',name:'HỘP SEN XANH',tag:'Hộp gỗ nắp sen',
   imgs:[['sen-ribbon','Hộp gỗ nắp xanh hoa sen thắt nơ'],['sen-flower','Hộp sen mở với 6 bông sen sấy thăng hoa'],['sen-pack','Hộp sen với hai gói trà 100g và thẻ hướng dẫn'],['sen-tie','Thắt nơ hộp sen']],
   desc:'Hộp gỗ 20×20 cm, nắp xanh chạm hoa sen trắng, thắt nơ và kèm túi xách. Bên trong có thẻ hướng dẫn pha trà.',
   spec:['Hộp thắt nơ + túi xách','Kèm hướng dẫn sử dụng'],
   opts:[['Hồng trà + Diệp trà Sùng Đô','2 gói × 100g',460000],['Hồng trà + Diệp trà Suối Giàng','2 gói × 100g',580000],['Diệp trà chốt đỉnh + Hồng trà Hà Giang','',770000],['Diệp trà Hà Giang ướp sen sấy thăng hoa','6 bông',920000],['Trà Tân Cương ướp sen sấy thăng hoa','6 bông',710000]]},
- {id:'hong-nhan',tab:'Hồng Nhan · Thanh Tâm',name:'Hồng Nhan · Thanh Tâm',tag:'Hộp nam châm 20 zip',
-  imgs:[['hn-mix','Hộp mix với zip vàng Thanh Tâm và zip đỏ Hồng Nhan'],['hn-red','Hộp Hồng Nhan màu đỏ cam với zip đỏ'],['hn-banner','Giới thiệu Hồng Nhan và Thanh Tâm']],
+ {id:'hong-nhan',tab:'HỒNG NHAN · THANH TÂM',name:'HỒNG NHAN · THANH TÂM',tag:'Hộp nam châm 20 zip',
+  imgs:[['hn-banner','Giới thiệu Hồng Nhan và Thanh Tâm, có logo Châm Trà'],['hn-mix','Hộp mix với zip vàng Thanh Tâm và zip đỏ Hồng Nhan'],['hn-red','Hộp Hồng Nhan màu đỏ cam với zip đỏ']],
   desc:'Hộp nam châm đỏ cam xếp 20 zip trà: zip đỏ là Hồng Nhan, zip vàng là Thanh Tâm, hoặc kết hợp cả hai.',
   en:'Ha Giang ancient snow shan black tea with wild orchids · Moc Chau oolong tea',
   spec:['Hộp nam châm đỏ cam','Zip đỏ: Hồng Nhan','Zip vàng: Thanh Tâm','20 zip / hộp'],
   opts:[['Hồng Nhan','Hồng trà ướp lan rừng · 20 zip × 10g',1090000],['Thanh Tâm','Ô long Thanh Tâm · 20 zip × 8g',790000],['Set mix Hồng Nhan + Thanh Tâm','20 zip',990000],['Hồng Nhan lẻ','1 zip 10g',50000],['Thanh Tâm lẻ','1 zip 8g',35000]]},
- {id:'hu-su',tab:'Hũ sứ',name:'Hũ sứ',tag:'Quà cá nhân hóa',
+ {id:'hu-su',tab:'SET GẤM ĐÔI VẼ SEN',name:'SET GẤM ĐÔI VẼ SEN',tag:'Quà cá nhân hóa',
   imgs:[['custom-jar','Hai hũ sứ in chữ Tri ân Thầy Cô và hoa sen, đặt trước túi vải quai tre']],
   desc:'Hũ sứ in tên, lời chúc, hình ảnh hoặc dấu ấn của doanh nghiệp, tập thể, đựng loại trà bạn chọn. Phù hợp quà tri ân thầy cô, đối tác, khách hàng.',
   spec:['In tên và thông điệp riêng','Chọn loại trà theo ý','Túi vải quai tre'],
-  opts:[['Hũ sứ','Mẫu in, loại trà và số lượng theo yêu cầu',0]]}
+  opts:[['Set gấm đôi vẽ sen','Mẫu in, loại trà và số lượng theo yêu cầu',0]]}
 ];
 /* Các loại trà, nhóm theo dòng trà */
 const T=[
