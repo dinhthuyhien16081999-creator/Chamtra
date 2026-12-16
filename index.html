@@ -376,7 +376,7 @@ const ICON={
 const GRPS=[['set','Set quà tặng'],['le','Trà bán lẻ'],['cu','Trà cụ'],['am','Ấm chén'],['pk','Phụ kiện trà']];
 const BOX=[['all','Tất cả'],['go','Hộp gỗ'],['hu','Hũ sứ'],['tui','Túi & giỏ'],['giay','Hộp giấy'],['am','Kèm ấm chén']];
 const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
-const fromP=c=>{const p=c.opts.map(o=>o[2]).filter(Boolean);return p.length?`<small>từ</small> ${vnd(Math.min(...p))}`:'Liên hệ báo giá'};
+const fromP=c=>{const p=[...new Set(c.opts.filter(o=>!/ lẻ$/.test(o[0])).map(o=>o[2]).filter(Boolean))];return p.length?`${p.length>1?'<small>từ</small> ':''}${vnd(Math.min(...p))}`:'Liên hệ báo giá'};   // giá trên thẻ: chỉ tính giá cả hộp, bỏ các dòng lẻ
 let G='set',B='all';
 $('#cats').innerHTML=GRPS.map(([k,n])=>{const cnt=C.filter(c=>c.grp===k).length;
  return `<button data-grp="${k}" aria-pressed="${k===G}"><span class="ic">${svg(k)}${cnt?`<i>${cnt}</i>`:''}</span>${n}</button>`}).join('');
