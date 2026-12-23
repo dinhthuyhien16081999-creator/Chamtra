@@ -371,7 +371,7 @@ function openP(id){const c=C.find(x=>x.id===id);if(!c)return;
   <ul class="spec">${c.spec.map(s=>`<li>${s}</li>`).join('')}</ul>
   <div class="opts${c.long?' long':''}">${c.opts.map(o=>`<div class="opt"><div class="n">${o[0]}${o[1]?`<small>${o[1]}</small>`:''}</div><div class="p">${vnd(o[2])}</div></div>`).join('')}</div>
   ${c.long?`<div class="note">${c.opts.length} lựa chọn · cuộn để xem hết</div>`:''}
-  <div class="pd-cta"><a class="btn" href="https://zalo.me/0969371022">Hỏi Zalo Trang Nguyễn</a><a class="btn gold" href="https://zalo.me/0377518082">Zalo Thúy Hiền</a></div>
+  <div class="pd-cta"><a class="btn" href="https://zalo.me/0969371022">Zalo Trang Nguyễn</a><a class="btn gold" href="https://zalo.me/0377518082">Zalo Thúy Hiền</a></div>
  </div>`;
  pd.showModal?pd.showModal():pd.setAttribute('open','');pd.scrollTop=0}
 $('#pd-x').addEventListener('click',()=>pd.close());
