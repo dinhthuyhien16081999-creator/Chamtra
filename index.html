@@ -38,13 +38,10 @@ header .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px)
 .brand img{width:42px}
 .brand span{display:flex;flex-direction:column;line-height:1.1}
 .brand small{font-family:"Be Vietnam Pro",sans-serif;font-size:12px;font-weight:500;font-style:italic;color:var(--gold2);letter-spacing:.02em;margin-top:2px}
-nav{display:flex;gap:22px;margin-left:auto;font-size:15px}
+nav{display:flex;align-items:center;gap:22px;margin-left:auto;font-size:15px}
 nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--rt)}
-.hcta{flex:none;display:flex;gap:8px}
-.hcta .btn{min-height:40px;padding:0 16px;font-size:14px}
-.hcta .ghost{color:var(--rt)}
-@media(max-width:860px){nav{display:none}.hcta{margin-left:auto}}
-@media(max-width:600px){header .wrap{flex-wrap:wrap;gap:8px 12px}.hcta{margin-left:0;width:100%}.hcta .btn{flex:1;padding:0 10px;font-size:13px}}
+nav a.btn{min-height:40px;padding:0 18px;font-size:14px;color:#fff}nav a.btn:hover{color:#fff;filter:brightness(1.08)}
+@media(max-width:600px){header .wrap{flex-wrap:wrap;gap:8px 12px}nav{margin-left:0;width:100%;justify-content:space-between;gap:10px;font-size:14px}nav a.btn{flex:1;padding:0 10px;font-size:13px}}
 
 /* hero */
 .hero{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,#5a1014,#6a1418 55%,#5a1014);color:#fbeee4;--ih:calc(min(88vh,780px)*.7475);min-height:calc(var(--ih)*.977);height:calc(var(--ih)*.977);padding-bottom:0;padding-top:clamp(28px,4vw,56px)}
@@ -214,8 +211,7 @@ footer img{width:64px;background:#fffdf9;padding:6px;border-radius:6px}
 <canvas id="leaves" aria-hidden="true"></canvas>
 <header><div class="wrap">
   <a class="brand" href="#top"><img src="logo.png" alt="Logo Châm Trà"><span>Châm Trà<small>Châm vị, trao thiện ý</small></span></a>
-  <nav><a href="#cac-loai-tra">Các loại trà</a><a href="#doanh-nghiep">Doanh nghiệp</a><a href="#lien-he">Liên hệ</a></nav>
-  <div class="hcta"><a class="btn gold" href="#dich-vu">Cách thiết kế quà</a><a class="btn" href="#san-pham">Bộ sưu tập</a></div>
+  <nav><a href="#cac-loai-tra">Phẩm trà</a><a class="btn" href="#san-pham" data-go="set">Bộ sưu tập quà tặng</a><a href="#lien-he">Liên hệ</a></nav>
 </div></header>
 
 <section class="band hero" id="top">
@@ -410,6 +406,7 @@ $('#pd-x').addEventListener('click',()=>pd.close());
 pd.addEventListener('click',e=>{if(e.target===pd)pd.close()});
 
 document.addEventListener('click',e=>{
+ const ga=e.target.closest('a[data-go]');if(ga){e.preventDefault();$('#cats button[data-grp="'+ga.dataset.go+'"]').click();$('#san-pham').scrollIntoView({behavior:'smooth'});return}
  const a=e.target.closest('a[href="#cac-loai-tra"]');if(a){e.preventDefault();$('#cats button[data-grp="le"]').click();$('#san-pham').scrollIntoView({behavior:'smooth'});return}
  const t=e.target.closest('button');if(!t)return;
  if(t.dataset.grp){G=t.dataset.grp;B='all';document.querySelectorAll('#cats button').forEach(b=>b.setAttribute('aria-pressed',b===t));render();return}
