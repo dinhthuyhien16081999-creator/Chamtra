@@ -358,7 +358,7 @@ const C=window.CT_C=[
   spec:['Hộp vân gỗ bóng 22.2*14.8*22.2cm + túi xách','1 hũ sứ đường kính 12.5cm,cao 11.8cm','Thiệp cảm ơn + HDSD + tờ giới thiệu phẩm trà'],
   long:1,opts:[['Diệp trà Sùng Đô','',1065000],['Hồng trà Sùng Đô','',1125000],['Phổ nhĩ sống Sùng Đô','',1102500],['Diệp trà Suối Giàng 1 lá','',1275000],['Diệp trà Suối Giàng 2 lá','',1095000],['Hồng trà Suối Giàng','',1275000],['Bạch trà Suối Giàng','100g',1700000],['Trà móng rồng Hà Giang','',1725000],['Bạch trà Hà Giang','100g',1350000],['Hồng trà Hà Giang','',1530000],['Diệp trà chốt đỉnh 1 tôm 2 lá Hà Giang','',1125000],['Đông Phương Mỹ Nhân','',1425000],['Ô long kim tuyên','',1027500],['Ô long tứ quý','',1125000],['Ô long thanh tâm','',1200000],['Ô long đỏ thanh tâm','',1200000]]},
  {id:'son-thuy',grp:'set',cat:['go'],tab:'SET ĐƠN SƠN THỦY',name:'SET ĐƠN SƠN THỦY',tag:'Hũ sứ vẽ sơn thủy',
-  imgs:[['st-jar','Hũ sứ trắng vẽ tranh sơn thủy có tháp và đồi, nắp men xám xanh, tua rua nâu'],['st-box','Hộp gỗ nắp tròn vẽ sơn thủy, túi xách cùng kiểu, cạnh hũ sứ sơn thủy'],['st-open','Hộp gỗ sơn thủy mở nắp, hũ sứ nằm trong lớp vải lót']],
+  imgs:[['st-box','Hộp gỗ nắp tròn vẽ sơn thủy, túi xách cùng kiểu, cạnh hũ sứ sơn thủy'],['st-jar','Hũ sứ trắng vẽ tranh sơn thủy có tháp và đồi, nắp men xám xanh, tua rua nâu'],['st-open','Hộp gỗ sơn thủy mở nắp, hũ sứ nằm trong lớp vải lót']],
   desc:'Hũ sứ trắng vẽ tranh sơn thủy với ngọn tháp và đồi xanh, nắp men xám xanh có núm, buộc tua rua nâu.',
   spec:['Hộp gỗ sơn thủy 21*21*15cm','1 hũ sứ sơn thủy đường kính 13.5cm,cao 11.5cm','Thiệp cảm ơn + HDSD + tờ giới thiệu phẩm trà'],
   long:1,opts:[['Diệp trà Sùng Đô','',765000],['Hồng trà Sùng Đô','',825000],['Phổ nhĩ sống Sùng Đô','',802500],['Diệp trà Suối Giàng 1 lá','',975000],['Diệp trà Suối Giàng 2 lá','',795000],['Hồng trà Suối Giàng','',975000],['Bạch trà Suối Giàng','100g',1400000],['Trà móng rồng Hà Giang','',1425000],['Bạch trà Hà Giang','100g',1050000],['Hồng trà Hà Giang','',1230000],['Diệp trà chốt đỉnh 1 tôm 2 lá Hà Giang','',825000],['Đông Phương Mỹ Nhân','',1125000],['Ô long kim tuyên','',727500],['Ô long tứ quý','',825000],['Ô long thanh tâm','',900000],['Ô long đỏ thanh tâm','',900000]]},
@@ -501,10 +501,10 @@ function teaSprites(){
  function leaf(pal,seed){
   const S=170,c=mkC(S*.5|0,S),g=c.getContext('2d'),cxm=c.width/2,L=S*.92,top=S*.03,W=c.width*.44;
   // outline: t=0 tip, t=1 base
-  const N=26,R=[],Lf=[];
+  const N=60,R=[],Lf=[];
   const half=t=>{const u=Math.sin(Math.PI*Math.pow(t,1.08));return W*Math.pow(u,0.75)*(t<0.22?Math.pow(t/0.22,1.25):1)};
-  for(let i=0;i<=N*4;i++){const t=i/(N*4);let w=half(t);
-   const tooth=(t>0.06&&t<0.9)?((i%4)/4)*W*0.045:0; w+=tooth; R.push([cxm+w*(1+0.04*Math.sin(t*3+seed)),top+t*L]);Lf.push([cxm-w*(1-0.03*Math.sin(t*2+seed)),top+t*L])}
+  const TT=19;for(let i=0;i<=N*4;i++){const t=i/(N*4);let w=half(t);
+   const ph=(t*TT)%1,tooth=(t>0.08&&t<0.88)?(ph<.75?ph/.75:(1-ph)/.25)*W*0.065:0; w=w*0.96+tooth*Math.min(1,w/W*1.6); R.push([cxm+w*(1+0.04*Math.sin(t*3+seed)),top+t*L]);Lf.push([cxm-w*(1-0.03*Math.sin(t*2+seed)),top+t*L])}
   g.beginPath();g.moveTo(cxm,top-2);R.forEach(p=>g.lineTo(p[0],p[1]));for(let i=Lf.length-1;i>=0;i--)g.lineTo(Lf[i][0],Lf[i][1]);g.closePath();
   const gr=g.createLinearGradient(0,0,c.width,c.height*.6);gr.addColorStop(0,pal[0]);gr.addColorStop(.55,pal[1]);gr.addColorStop(1,pal[2]);g.fillStyle=gr;g.fill();
   g.save();g.clip();
@@ -524,42 +524,37 @@ function teaSprites(){
   g.lineWidth=3;g.strokeStyle=pal[2];g.beginPath();g.moveTo(cxm,top+L);g.lineTo(cxm,S-1);g.stroke();
   return c}
  function flower(n,rot){
-  const S=220,c=mkC(S,S),g=c.getContext('2d'),o=S/2,r=S*.4;
+  const S=220,c=mkC(S,S),g=c.getContext('2d'),o=S/2,r=S*.44;
   g.translate(o,o);g.rotate(rot);
-  const LA=-2.3; // light from upper-left
-  const pet=(a,len,wid,lift)=>{g.save();g.rotate(a);
-   const lit=Math.cos(a-Math.PI/2-LA); // -1..1 how much petal faces light
-   const P=()=>{g.beginPath();g.moveTo(-wid*.22,-len*.08);g.bezierCurveTo(-wid*1.15,-len*.4,-wid*1.0,-len*1.0,-wid*.1,-len*.98);
-     g.quadraticCurveTo(0,-len*1.06,wid*.15,-len*.97);g.bezierCurveTo(wid*1.05,-len*.98,wid*1.12,-len*.38,wid*.22,-len*.08);g.closePath()};
-   P();g.shadowColor='rgba(40,35,20,.35)';g.shadowBlur=7;g.shadowOffsetY=3*lift;g.shadowOffsetX=1.5*lift;g.fillStyle='#fff';g.fill();g.shadowColor='transparent';
+  const LA=-2.3;
+  const pet=(a,len,wid,wob)=>{g.save();g.rotate(a);
+   const lit=Math.cos(a-Math.PI/2-LA);
+   const P=()=>{g.beginPath();g.moveTo(-wid*.12,-len*.1);
+     g.bezierCurveTo(-wid*.75,-len*.3,-wid*1.05,-len*.75,-wid*.7,-len*.93);
+     g.bezierCurveTo(-wid*.45,-len*(1.04+wob),-wid*.15,-len*.94,0,-len*(.99-wob));
+     g.bezierCurveTo(wid*.2,-len*(1.05+wob*.5),wid*.55,-len*1.0,wid*.72,-len*.9);
+     g.bezierCurveTo(wid*1.05,-len*.72,wid*.75,-len*.3,wid*.12,-len*.1);g.closePath()};
+   P();g.shadowColor='rgba(40,35,20,.22)';g.shadowBlur=6;g.shadowOffsetY=2;g.fillStyle='#fff';g.fill();g.shadowColor='transparent';
    g.save();P();g.clip();
-   // base -> rim: shaded cup interior to bright rim
-   const b=g.createLinearGradient(0,0,0,-len);b.addColorStop(0,'#c9cf9e');b.addColorStop(.28,'#e6e7cf');b.addColorStop(.7,'#fbfaf3');b.addColorStop(1,'#ffffff');g.fillStyle=b;g.fillRect(-wid*1.3,-len*1.1,wid*2.6,len*1.15);
-   // cupping: side shade
-   const sd=g.createLinearGradient(-wid,0,wid,0);const k=.22+.18*(1-lit)/2;
-   sd.addColorStop(0,`rgba(95,95,70,${k})`);sd.addColorStop(.35,'rgba(95,95,70,0)');sd.addColorStop(.7,'rgba(255,255,255,0)');sd.addColorStop(1,`rgba(110,110,85,${k*.7})`);g.fillStyle=sd;g.fillRect(-wid*1.3,-len*1.1,wid*2.6,len*1.15);
-   // overall light/shadow by orientation
-   g.fillStyle=lit>0?`rgba(255,255,250,${.25*lit})`:`rgba(70,70,50,${-.16*lit})`;g.fillRect(-wid*1.3,-len*1.1,wid*2.6,len*1.15);
-   // rim highlight
-   const rh=g.createRadialGradient(-wid*.2,-len*.82,1,-wid*.2,-len*.82,wid*.7);rh.addColorStop(0,'rgba(255,255,255,.9)');rh.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=rh;g.fillRect(-wid*1.3,-len*1.1,wid*2.6,len*1.15);
-   // faint veins
-   g.strokeStyle='rgba(150,150,115,.22)';g.lineWidth=1;for(let q=-2;q<=2;q++){g.beginPath();g.moveTo(0,-len*.12);g.quadraticCurveTo(q*wid*.3,-len*.55,q*wid*.4,-len*.92);g.stroke()}
-   g.restore();P();g.strokeStyle='rgba(140,135,105,.45)';g.lineWidth=1;g.stroke();g.restore()};
-  for(let i=0;i<n;i++)pet(i*2*Math.PI/n+rnd(-.08,.08),r*rnd(.95,1),r*rnd(.6,.66),.6);
-  for(let i=0;i<n;i++)pet(i*2*Math.PI/n+Math.PI/n+rnd(-.1,.1),r*rnd(.74,.8),r*.5,1.2);
-  // stamen dome
-  const sr=r*.48;
-  g.shadowColor='rgba(80,60,10,.45)';g.shadowBlur=8;g.shadowOffsetY=3;
-  const dm=g.createRadialGradient(-sr*.3,-sr*.35,2,0,0,sr);dm.addColorStop(0,'#f3d46a');dm.addColorStop(.6,'#d7a531');dm.addColorStop(1,'rgba(170,120,20,.0)');
+   const b=g.createLinearGradient(0,-len*.1,0,-len);b.addColorStop(0,'#d6dbb0');b.addColorStop(.3,'#eeeedd');b.addColorStop(.75,'#fdfcf6');b.addColorStop(1,'#ffffff');g.fillStyle=b;g.fillRect(-wid*1.3,-len*1.1,wid*2.6,len*1.15);
+   const sd=g.createLinearGradient(-wid,0,wid,0);const k=.13+.12*(1-lit)/2;
+   sd.addColorStop(0,`rgba(110,110,85,${k})`);sd.addColorStop(.4,'rgba(110,110,85,0)');sd.addColorStop(.75,'rgba(255,255,255,0)');sd.addColorStop(1,`rgba(120,120,95,${k*.6})`);g.fillStyle=sd;g.fillRect(-wid*1.3,-len*1.1,wid*2.6,len*1.15);
+   g.fillStyle=lit>0?`rgba(255,255,250,${.2*lit})`:`rgba(80,80,60,${-.1*lit})`;g.fillRect(-wid*1.3,-len*1.1,wid*2.6,len*1.15);
+   g.strokeStyle='rgba(160,160,125,.18)';g.lineWidth=1;for(let q=-3;q<=3;q++){g.beginPath();g.moveTo(0,-len*.12);g.quadraticCurveTo(q*wid*.22,-len*.55,q*wid*.27,-len*.93);g.stroke()}
+   g.restore();P();g.strokeStyle='rgba(150,145,115,.28)';g.lineWidth=.8;g.stroke();g.restore()};
+  for(let i=0;i<n;i++)pet(i*2*Math.PI/n+rnd(-.12,.12),r*rnd(.86,1),r*rnd(.56,.64),rnd(-.03,.04));
+  const sr=r*.36;
+  g.shadowColor='rgba(80,60,10,.35)';g.shadowBlur=6;g.shadowOffsetY=2;
+  const dm=g.createRadialGradient(-sr*.3,-sr*.35,2,0,0,sr);dm.addColorStop(0,'#f3d46a');dm.addColorStop(.6,'#d7a531');dm.addColorStop(1,'rgba(170,120,20,0)');
   g.fillStyle=dm;g.beginPath();g.arc(0,0,sr,0,7);g.fill();g.shadowColor='transparent';
-  const pts=[];for(let i=0;i<230;i++){const a=rnd(0,6.283),d=sr*Math.sqrt(rnd(.08,1));pts.push([Math.cos(a)*d,Math.sin(a)*d])}
+  const pts=[];for(let i=0;i<150;i++){const a=rnd(0,6.283),d=sr*Math.sqrt(rnd(.1,1));pts.push([Math.cos(a)*d,Math.sin(a)*d])}
   pts.sort((p,q)=>p[1]-q[1]);
-  for(const [x,y] of pts){g.strokeStyle='rgba(205,150,30,.7)';g.lineWidth=.9;g.beginPath();g.moveTo(x*.25,y*.25);g.lineTo(x,y);g.stroke()}
-  for(const [x,y] of pts){const d=Math.hypot(x,y)/sr,lt=Math.max(0,(-x-y)/sr);
-   g.fillStyle='rgba(120,70,0,.45)';g.beginPath();g.arc(x+.8,y+1,2.1,0,7);g.fill();
-   const cg=g.createRadialGradient(x-.8,y-.8,.2,x,y,2.4);cg.addColorStop(0,'#fff3a8');cg.addColorStop(.5,d>.7?'#e9a61c':'#f5c531');cg.addColorStop(1,'#c27c0e');
-   g.fillStyle=cg;g.beginPath();g.arc(x,y,2.2+lt*.4,0,7);g.fill()}
-  const ct=g.createRadialGradient(-2,-2,1,0,0,sr*.16);ct.addColorStop(0,'#dfe8a0');ct.addColorStop(1,'#8c9a3e');g.fillStyle=ct;g.beginPath();g.arc(0,0,sr*.15,0,7);g.fill();
+  for(const [x,y] of pts){g.strokeStyle='rgba(215,165,40,.7)';g.lineWidth=.9;g.beginPath();g.moveTo(x*.2,y*.2);g.lineTo(x,y);g.stroke()}
+  for(const [x,y] of pts){const lt=Math.max(0,(-x-y)/sr);
+   g.fillStyle='rgba(120,70,0,.35)';g.beginPath();g.arc(x+.7,y+.9,1.9,0,7);g.fill();
+   const cg=g.createRadialGradient(x-.7,y-.7,.2,x,y,2.2);cg.addColorStop(0,'#fff3a8');cg.addColorStop(.5,'#f2bd2c');cg.addColorStop(1,'#c27c0e');
+   g.fillStyle=cg;g.beginPath();g.arc(x,y,2+lt*.4,0,7);g.fill()}
+  const ct=g.createRadialGradient(-2,-2,1,0,0,sr*.18);ct.addColorStop(0,'#dfe8a0');ct.addColorStop(1,'#8c9a3e');g.fillStyle=ct;g.beginPath();g.arc(0,0,sr*.17,0,7);g.fill();
   return c}
  const pals=[['#7fb548','#3f8a2c','#23591d','rgba(215,235,150,.75)'],['#9cc65a','#5a9a34','#2f6a22','rgba(230,245,170,.8)'],['#6aa23e','#2f7326','#1b4a16','rgba(200,225,140,.7)']];
  return {leaf:pals.map((p,i)=>leaf(p,i*1.7)),flower:[flower(5,.2),flower(6,1.1),flower(5,2.3)]};
