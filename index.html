@@ -275,7 +275,7 @@ footer img{width:64px;background:#fffdf9;padding:6px;border-radius:6px}
 const C=[
  {id:'tra-quyt',grp:'set',cat:['da'],tab:'SET TRÀ QUÝT',name:'SET TRÀ QUÝT',tag:'',
   imgs:[['q-case','Hộp da cam có quai xách và hũ sứ Hồng Trà Quýt'],['q-jar','Hũ sứ cam vẽ cành quýt, chữ Hồng Trà Quýt'],['q-fruit','Quả quýt nhồi hồng trà và quả bọc giấy đóng dấu'],['q-many','Những quả trà quýt bọc giấy trắng in dấu đỏ Châm Trà'],['q-open','Hộp da mở cùng hũ sứ và trà quýt'],['q-set','Bộ quà Trà Quýt đầy đủ']],
-  desc:'Hồng trà Hà Giang trong vỏ quýt. Mỗi quả được bọc giấy trắng in dấu son Châm Trà, xếp trong hũ sứ cam, đặt trong hộp da cam có quai xách.',
+  desc:'',
   spec:['Hộp da cam có quai xách','Hũ sứ cam nhập khẩu chính ngạch','20 quả / hộp'],
   opts:[['Hộp Trà Quýt','Trọn hộp 20 quả',1600000],['Trà quýt lẻ','1 quả',35000]]},
  {id:'van-may',grp:'set',cat:['tui'],tab:'SET SỨ TRẮNG VÂN MÂY',name:'SET SỨ TRẮNG VÂN MÂY',tag:'Túi mây và hũ sứ',
@@ -368,7 +368,7 @@ function openP(id){const c=C.find(x=>x.id===id);if(!c)return;
  pdb.innerHTML=`<div class="gal"><div class="main"><img src="${c.imgs[0][0]}.jpg" alt="${c.imgs[0][1]}"></div>
   ${c.imgs.length>1?`<div class="thumbs">${c.imgs.map((m,i)=>`<button data-src="${m[0]}" data-alt="${m[1]}" aria-current="${i===0}" aria-label="Ảnh ${i+1}"><img src="${m[0]}.jpg" alt=""></button>`).join('')}</div>`:''}</div>
  <div class="info">${c.tag?`<span class="tag">${c.tag}</span>`:''}<h3 id="pd-h">${c.name}</h3>${c.en?`<div class="en">${c.en}</div>`:''}
-  <p>${c.desc}</p><ul class="spec">${c.spec.map(s=>`<li>${s}</li>`).join('')}</ul>
+  ${c.desc?`<p>${c.desc}</p>`:''}<ul class="spec">${c.spec.map(s=>`<li>${s}</li>`).join('')}</ul>
   <div class="opts${c.long?' long':''}">${c.opts.map(o=>`<div class="opt"><div class="n">${o[0]}${o[1]?`<small>${o[1]}</small>`:''}</div><div class="p">${vnd(o[2])}</div></div>`).join('')}</div>
   ${c.long?`<div class="note">${c.opts.length} loại trà · cuộn để xem hết</div>`:''}
   <div class="custom">Có thể khắc tên, đổi loại trà, in logo, ảnh hoặc chữ viết tay theo yêu cầu.</div>
