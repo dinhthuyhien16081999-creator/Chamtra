@@ -41,7 +41,7 @@ header .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px)
 nav{display:flex;align-items:center;gap:22px;margin-left:auto;font-size:15px}
 nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--rt)}
 nav a.btn{min-height:40px;padding:0 18px;font-size:14px;color:#fff}nav a.btn:hover{color:#fff;filter:brightness(1.08)}
-@media(max-width:600px){header .wrap{flex-wrap:wrap;gap:8px 12px}nav{margin-left:0;width:100%;justify-content:space-between;gap:10px;font-size:14px}nav a.btn{flex:1;padding:0 10px;font-size:13px}}
+@media(max-width:600px){header .wrap{flex-wrap:wrap;gap:8px 12px}nav{margin-left:0;width:100%;justify-content:space-between;gap:10px;font-size:14px}nav a.btn{flex:none;padding:0 12px;font-size:13px;white-space:nowrap}nav{gap:6px;font-size:13px}nav a{white-space:nowrap}nav a.btn{padding:0 10px;font-size:12.5px}.cartbtn{white-space:nowrap;gap:4px}.cartbtn svg{width:17px;height:17px}}
 
 /* hero */
 .hero{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,#5a1014,#6a1418 55%,#5a1014);color:#fbeee4;--ih:calc(min(88vh,780px)*.7475);min-height:calc(var(--ih)*.977);height:calc(var(--ih)*.977);padding-bottom:0;padding-top:clamp(28px,4vw,56px)}
@@ -206,13 +206,46 @@ footer img{width:64px;background:#fffdf9;padding:6px;border-radius:6px}
 .hint{position:fixed;right:16px;bottom:74px;z-index:30;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:8px 12px;border-radius:10px;font-size:13px;box-shadow:0 6px 18px #0003;transition:opacity .4s}
 .hint.off{opacity:0;pointer-events:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.music.on .eq i{animation:none;height:10px}.hint{transition:none}}
+
+.cartbtn{position:relative;display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:0;font:inherit;color:var(--mute);cursor:pointer}.cartbtn:hover{color:var(--rt)}
+.cartbtn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.cartbtn b{position:absolute;top:-9px;left:10px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--gold);color:#3a1a05;font-size:11px;line-height:18px;text-align:center}
+.cartbtn b:empty{display:none}
+.opt .add{flex:none;margin-left:4px;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--rt);background:transparent;color:var(--rt);font-size:20px;line-height:1;cursor:pointer}
+.opt .add:hover{background:var(--red);border-color:var(--red);color:#fff}
+.opt .n{flex:1}.opt .p{flex:none}@media(max-width:600px){.opt{padding:10px 12px;gap:8px}.opt .p{font-size:14px}}
+#cart{position:fixed;inset:0;z-index:60;display:none}
+#cart.on{display:block}
+#cart .ov{position:absolute;inset:0;background:#2a0b0dcc;backdrop-filter:blur(3px)}
+#cart .pn{position:absolute;top:0;right:0;bottom:0;width:min(440px,100vw);background:var(--bg);color:var(--ink);display:flex;flex-direction:column;box-shadow:-20px 0 60px #0006}
+#cart header{position:static;display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line);background:none;backdrop-filter:none}
+#cart h3{font-size:24px;color:var(--rt)}
+#cart .cx{width:40px;height:40px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:24px;line-height:1;cursor:pointer}
+#cart .ls{flex:1;overflow:auto;padding:6px 20px}
+#cart .it{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:14px 0;border-bottom:1px solid var(--line)}
+#cart .it .nm{font-weight:600}#cart .it .nm small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+#cart .it .pr{font-weight:600;color:var(--rt);text-align:right;white-space:nowrap}
+#cart .q{display:flex;align-items:center;gap:6px}
+#cart .q button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+#cart .q span{min-width:24px;text-align:center;font-variant-numeric:tabular-nums}
+#cart .rm{border:0;background:none;color:var(--mute);font-size:13px;text-decoration:underline;cursor:pointer;justify-self:end}
+#cart .emp{padding:40px 0;text-align:center;color:var(--mute)}
+#cart .ft{padding:16px 20px;border-top:1px solid var(--line);display:grid;gap:10px}
+#cart .tt{display:flex;justify-content:space-between;font-weight:600;font-size:18px}#cart .tt span:last-child{color:var(--rt)}
+#cart .nt{font-size:13px;color:var(--mute);margin:-4px 0 0}
+#cart input,#cart textarea{width:100%;font:inherit;font-size:15px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#cart textarea{min-height:60px;resize:vertical}
+#cart .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#cart .acts .btn{width:100%;cursor:pointer;font:inherit;font-weight:600;font-size:14px;padding:0 10px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);z-index:70;background:#2a0b0d;color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;transition:.3s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
 <body>
 <canvas id="leaves" aria-hidden="true"></canvas>
 <header><div class="wrap">
   <a class="brand" href="#top"><img src="logo.png" alt="Logo Châm Trà"><span>Châm Trà<small>Châm vị, trao thiện ý</small></span></a>
-  <nav><a href="#cac-loai-tra">Phẩm trà</a><a class="btn" href="#san-pham" data-go="set">Bộ sưu tập quà tặng</a><a href="#lien-he">Liên hệ</a></nav>
+  <nav><a href="#cac-loai-tra">Phẩm trà</a><a class="btn" href="#san-pham" data-go="set">Bộ sưu tập quà tặng</a><button class="cartbtn" id="cartbtn" aria-label="Giỏ hàng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.2l2.1 10.2a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.1L20.5 8H6.1"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg>Giỏ hàng<b id="cart-n"></b></button><a href="#lien-he">Liên hệ</a></nav>
 </div></header>
 
 <section class="band hero" id="top">
@@ -272,7 +305,7 @@ footer img{width:64px;background:#fffdf9;padding:6px;border-radius:6px}
 
 <script>
 {
-const C=[
+const C=window.CT_C=[
  {id:'tra-quyt',grp:'set',cat:['da'],tab:'SET TRÀ QUÝT',name:'SET TRÀ QUÝT',tag:'',
   imgs:[['q-case','Hộp da cam có quai xách và hũ sứ Hồng Trà Quýt'],['q-jar','Hũ sứ cam vẽ cành quýt, chữ Hồng Trà Quýt'],['q-fruit','Quả quýt nhồi hồng trà và quả bọc giấy đóng dấu'],['q-many','Những quả trà quýt bọc giấy trắng in dấu đỏ Châm Trà'],['q-open','Hộp da mở cùng hũ sứ và trà quýt'],['q-set','Bộ quà Trà Quýt đầy đủ']],
   desc:'',
@@ -322,7 +355,7 @@ const C=[
 ];
 /* Các loại trà, nhóm theo dòng trà */
 const T=[
- ['Hồng trà','Hà Giang, Sùng Đô, Suối Giàng',[['Hồng trà mộc','Hà Giang'],['Hồng trà quýt','Hà Giang'],['Hồng trà hoa lan','Hà Giang · ướp lan rừng']]],
+ ['Hồng trà','Hà Giang, Sùng Đô, Suối Giàng',[['Hồng trà mộc',''],['Hồng trà quýt',''],['Hồng trà hoa lan','ướp lan rừng']]],
  ['Diệp trà','Hà Giang, Suối Giàng, Sùng Đô',[['Diệp trà 1 tôm cao cấp',''],['Diệp trà 2 lá',''],['Diệp trà chốt đỉnh','']]],
  ['Ô long','Lâm Đồng, Lai Châu, Mộc Châu',[['Đông Phương Mỹ Nhân',''],['Ô long Kim Tuyên',''],['Ô long Tứ Quý',''],['Ô long Thanh Tâm',''],['Ô long đỏ Thanh Tâm','']]],
  ['Bạch trà','Hà Giang, Suối Giàng',[['Bạch trà cao cấp',''],['Trà móng rồng','']]],
@@ -369,7 +402,7 @@ function openP(id){const c=C.find(x=>x.id===id);if(!c)return;
   ${c.imgs.length>1?`<div class="thumbs">${c.imgs.map((m,i)=>`<button data-src="${m[0]}" data-alt="${m[1]}" aria-current="${i===0}" aria-label="Ảnh ${i+1}"><img src="${m[0]}.jpg" alt=""></button>`).join('')}</div>`:''}</div>
  <div class="info"><h3 id="pd-h">${c.name}</h3>${c.en?`<div class="en">${c.en}</div>`:''}
   <ul class="spec">${c.spec.map(s=>`<li>${s}</li>`).join('')}</ul>
-  <div class="opts${c.long?' long':''}">${c.opts.map(o=>`<div class="opt"><div class="n">${o[0]}${o[1]?`<small>${o[1]}</small>`:''}</div><div class="p">${vnd(o[2])}</div></div>`).join('')}</div>
+  <div class="opts${c.long?' long':''}">${c.opts.map((o,i)=>`<div class="opt"><div class="n">${o[0]}${o[1]?`<small>${o[1]}</small>`:''}</div><div class="p">${vnd(o[2])}</div><button class="add" data-add="${c.id}|${i}" aria-label="Thêm ${o[0]} vào giỏ">+</button></div>`).join('')}</div>
   ${c.long?`<div class="note">${c.opts.length} lựa chọn · cuộn để xem hết</div>`:''}
   <div class="pd-cta"><a class="btn" href="https://zalo.me/0969371022">Zalo Trang Nguyễn</a><a class="btn gold" href="https://zalo.me/0377518082">Zalo Thúy Hiền</a></div>
  </div>`;
@@ -466,6 +499,62 @@ const onR=()=>{size();if(still)for(const p of L)leaf(p)};
 addEventListener('resize',onR);
 document.addEventListener('visibilitychange',()=>{if(still)return;if(document.hidden)cancelAnimationFrame(raf);else{last=performance.now();raf=requestAnimationFrame(tick)}});
 start();
+}
+</script>
+<div id="cart" aria-hidden="true"><div class="ov" data-cclose></div><div class="pn" role="dialog" aria-modal="true" aria-labelledby="cart-h">
+ <header><h3 id="cart-h">Giỏ hàng</h3><button class="cx" data-cclose aria-label="Đóng giỏ hàng">×</button></header>
+ <div class="ls" id="cart-ls"></div>
+ <div class="ft" id="cart-ft">
+  <div class="tt"><span>Tạm tính</span><span id="cart-tt"></span></div>
+  <p class="nt" id="cart-nt"></p>
+  <input id="cart-name" placeholder="Họ tên" autocomplete="name">
+  <input id="cart-tel" placeholder="Số điện thoại" autocomplete="tel" inputmode="tel">
+  <textarea id="cart-msg" placeholder="Ghi chú (khắc tên, ngày nhận, số lượng lớn...)"></textarea>
+  <div class="acts"><button class="btn" id="cart-zalo">Gửi đơn qua Zalo</button><button class="btn gold" id="cart-mail">Gửi đơn qua email</button></div>
+  <p class="nt">Bấm Gửi đơn qua Zalo: nội dung đơn được sao chép sẵn, bạn chỉ cần dán vào khung chat với Châm Trà.</p>
+ </div>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const K='chamtra-cart',$=s=>document.querySelector(s);
+let cart=[];try{cart=JSON.parse(localStorage.getItem(K))||[]}catch(e){}
+const vnd=n=>n?n.toLocaleString('vi-VN')+'đ':'Báo giá sau';
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(cart))}catch(e){};draw()};
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)};
+function draw(){
+ const n=cart.reduce((a,i)=>a+i.q,0);$('#cart-n').textContent=n||'';
+ $('#cart-ls').innerHTML=cart.length?cart.map((i,k)=>`<div class="it"><div class="nm">${i.name}<small>${i.opt}${i.d?' · '+i.d:''}</small></div><div class="pr">${vnd(i.p*i.q)}</div>
+  <div class="q"><button data-cq="${k}" data-v="-1" aria-label="Bớt">−</button><span>${i.q}</span><button data-cq="${k}" data-v="1" aria-label="Thêm">+</button></div><button class="rm" data-crm="${k}">Xóa</button></div>`).join('')
+  :'<div class="emp">Giỏ hàng đang trống.<br>Bấm nút + cạnh giá trong từng sản phẩm để thêm.</div>';
+ $('#cart-ft').style.display=cart.length?'':'none';
+ const tot=cart.reduce((a,i)=>a+i.p*i.q,0),q0=cart.some(i=>!i.p);
+ $('#cart-tt').textContent=tot?tot.toLocaleString('vi-VN')+'đ':'Báo giá sau';
+ $('#cart-nt').textContent='Chưa gồm VAT và phí vận chuyển.'+(q0?' Một số mục Châm Trà sẽ báo giá sau.':'');
+}
+function text(){
+ const L=cart.map((i,k)=>`${k+1}. ${i.name} - ${i.opt}${i.d?' ('+i.d+')':''} x${i.q}: ${vnd(i.p*i.q)}`);
+ const tot=cart.reduce((a,i)=>a+i.p*i.q,0);
+ return ['ĐƠN HÀNG CHÂM TRÀ',...L,'Tạm tính: '+(tot?tot.toLocaleString('vi-VN')+'đ':'báo giá sau')+' (chưa gồm VAT và phí vận chuyển)',
+  'Họ tên: '+$('#cart-name').value.trim(),'SĐT: '+$('#cart-tel').value.trim(),$('#cart-msg').value.trim()?'Ghi chú: '+$('#cart-msg').value.trim():''].filter(Boolean).join('\n');
+}
+const open=()=>{$('#cart').classList.add('on');$('#cart').setAttribute('aria-hidden','false');document.body.style.overflow='hidden'};
+const close=()=>{$('#cart').classList.remove('on');$('#cart').setAttribute('aria-hidden','true');document.body.style.overflow=''};
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-add],[data-cq],[data-crm],[data-cclose],#cartbtn,#cart-zalo,#cart-mail');if(!t)return;
+ if(t.id==='cartbtn'){const d=document.getElementById('pd');if(d&&d.open)d.close();open();return}
+ if(t.hasAttribute('data-cclose')){close();return}
+ if(t.dataset.add){const [id,ix]=t.dataset.add.split('|'),c=window.CT_C.find(x=>x.id===id),o=c.opts[+ix];
+  const f=cart.find(i=>i.id===id&&i.opt===o[0]&&i.d===o[1]);if(f)f.q++;else cart.push({id,name:c.name,opt:o[0],d:o[1],p:o[2],q:1});
+  save();toast('Đã thêm vào giỏ: '+o[0]);return}
+ if(t.dataset.cq){const i=cart[+t.dataset.cq];i.q+=+t.dataset.v;if(i.q<1)cart.splice(+t.dataset.cq,1);save();return}
+ if(t.dataset.crm){cart.splice(+t.dataset.crm,1);save();return}
+ if(!$('#cart-tel').value.trim()){toast('Bạn điền số điện thoại giúp Châm Trà nhé');$('#cart-tel').focus();return}
+ if(t.id==='cart-zalo'){const s=text();(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(()=>toast('Đã sao chép đơn, dán vào Zalo nhé')).catch(()=>{});window.open('https://zalo.me/0969371022','_blank');return}
+ if(t.id==='cart-mail'){location.href='mailto:chamtravn@gmail.com?subject='+encodeURIComponent('Đơn hàng Châm Trà')+'&body='+encodeURIComponent(text());return}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#cart').classList.contains('on'))close()});
+draw();
 }
 </script>
 </body>
