@@ -273,7 +273,7 @@ footer img{width:64px;background:#fffdf9;padding:6px;border-radius:6px}
 <script>
 {
 const C=[
- {id:'tra-quyt',grp:'set',cat:['da'],tab:'SET TRÀ QUÝT',name:'SET TRÀ QUÝT',tag:'Hồng trà quýt',
+ {id:'tra-quyt',grp:'set',cat:['da'],tab:'SET TRÀ QUÝT',name:'SET TRÀ QUÝT',tag:'',
   imgs:[['q-case','Hộp da cam có quai xách và hũ sứ Hồng Trà Quýt'],['q-jar','Hũ sứ cam vẽ cành quýt, chữ Hồng Trà Quýt'],['q-fruit','Quả quýt nhồi hồng trà và quả bọc giấy đóng dấu'],['q-many','Những quả trà quýt bọc giấy trắng in dấu đỏ Châm Trà'],['q-open','Hộp da mở cùng hũ sứ và trà quýt'],['q-set','Bộ quà Trà Quýt đầy đủ']],
   desc:'Hồng trà Hà Giang trong vỏ quýt. Mỗi quả được bọc giấy trắng in dấu son Châm Trà, xếp trong hũ sứ cam, đặt trong hộp da cam có quai xách.',
   spec:['Hộp da cam có quai xách','Hũ sứ cam nhập khẩu chính ngạch','20 quả / hộp'],
@@ -360,14 +360,14 @@ function render(){
  $('#grid').innerHTML=G==='le'?'':V.length?V.map(c=>`<button class="card" data-p="${c.id}" aria-label="Xem ${c.name}">
  <span class="ph"><img src="${c.imgs[0][0]}.jpg" alt="${c.imgs[0][1]}" loading="lazy">${c.imgs[1]?`<img src="${c.imgs[1][0]}.jpg" alt="" loading="lazy">`:''}
   ${c.cat?`<span class="tg">${c.cat.map(k=>`<span title="${BOX.find(x=>x[0]===k)[1]}">${svg(k)}</span>`).join('')}</span>`:''}<span class="more">Xem chi tiết</span></span>
- <h3>${c.name}</h3><span class="pr">${fromP(c)}</span><span class="sub">${c.tag}</span></button>`).join('')
+ <h3>${c.name}</h3><span class="pr">${fromP(c)}</span>${c.tag?`<span class="sub">${c.tag}</span>`:''}</button>`).join('')
  :`<div class="soon"><span class="ic">${svg(G)}</span><b>${GRPS.find(x=>x[0]===G)[1]} sắp lên kệ</b><span>Châm Trà đang chuẩn bị mục này. Bạn cần ngay, nhắn Zalo để được tư vấn.</span><a class="btn" href="#lien-he">Liên hệ</a></div>`}
 render();
 const pd=$('#pd'),pdb=$('#pd-b');
 function openP(id){const c=C.find(x=>x.id===id);if(!c)return;
  pdb.innerHTML=`<div class="gal"><div class="main"><img src="${c.imgs[0][0]}.jpg" alt="${c.imgs[0][1]}"></div>
   ${c.imgs.length>1?`<div class="thumbs">${c.imgs.map((m,i)=>`<button data-src="${m[0]}" data-alt="${m[1]}" aria-current="${i===0}" aria-label="Ảnh ${i+1}"><img src="${m[0]}.jpg" alt=""></button>`).join('')}</div>`:''}</div>
- <div class="info"><span class="tag">${c.tag}</span><h3 id="pd-h">${c.name}</h3>${c.en?`<div class="en">${c.en}</div>`:''}
+ <div class="info">${c.tag?`<span class="tag">${c.tag}</span>`:''}<h3 id="pd-h">${c.name}</h3>${c.en?`<div class="en">${c.en}</div>`:''}
   <p>${c.desc}</p><ul class="spec">${c.spec.map(s=>`<li>${s}</li>`).join('')}</ul>
   <div class="opts${c.long?' long':''}">${c.opts.map(o=>`<div class="opt"><div class="n">${o[0]}${o[1]?`<small>${o[1]}</small>`:''}</div><div class="p">${vnd(o[2])}</div></div>`).join('')}</div>
   ${c.long?`<div class="note">${c.opts.length} loại trà · cuộn để xem hết</div>`:''}
