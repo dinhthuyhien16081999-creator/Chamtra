@@ -509,9 +509,10 @@ start();
   <p class="nt" id="cart-nt"></p>
   <input id="cart-name" placeholder="Họ tên" autocomplete="name">
   <input id="cart-tel" placeholder="Số điện thoại" autocomplete="tel" inputmode="tel">
+  <input id="cart-email" type="email" placeholder="Email (không bắt buộc)" autocomplete="email">
   <textarea id="cart-msg" placeholder="Ghi chú (khắc tên, ngày nhận, số lượng lớn...)"></textarea>
-  <div class="acts"><button class="btn" id="cart-zalo">Gửi đơn qua Zalo</button><button class="btn gold" id="cart-mail">Gửi đơn qua email</button></div>
-  <p class="nt">Bấm Gửi đơn qua Zalo: nội dung đơn được sao chép sẵn, bạn chỉ cần dán vào khung chat với Châm Trà.</p>
+  <div class="acts"><button class="btn" id="cart-zalo">Gửi đơn qua Zalo</button><button class="btn gold" id="cart-mail">Gửi đơn ngay</button></div>
+  <p class="nt">Gửi đơn ngay: đơn được gửi thẳng tới Châm Trà. Gửi qua Zalo: nội dung đơn được sao chép sẵn, bạn chỉ cần dán vào khung chat.</p>
  </div>
 </div></div>
 <div class="toast" id="toast" role="status"></div>
@@ -551,7 +552,12 @@ document.addEventListener('click',e=>{
  if(t.dataset.crm){cart.splice(+t.dataset.crm,1);save();return}
  if(!$('#cart-tel').value.trim()){toast('Bạn điền số điện thoại giúp Châm Trà nhé');$('#cart-tel').focus();return}
  if(t.id==='cart-zalo'){const s=text();(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(()=>toast('Đã sao chép đơn, dán vào Zalo nhé')).catch(()=>{});window.open('https://zalo.me/0969371022','_blank');return}
- if(t.id==='cart-mail'){location.href='mailto:chamtravn@gmail.com?subject='+encodeURIComponent('Đơn hàng Châm Trà')+'&body='+encodeURIComponent(text());return}
+ if(t.id==='cart-mail'){if(t.disabled)return;t.disabled=true;t.textContent='Đang gửi...';
+  const em=$('#cart-email').value.trim(),body={_subject:'Đơn hàng Châm Trà - '+($('#cart-name').value.trim()||$('#cart-tel').value.trim()),_template:'box',_captcha:'false','Đơn hàng':text()};if(em)body._replyto=body.Email=em;
+  fetch('https://formsubmit.co/ajax/chamtravn@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)})
+  .then(r=>r.json()).then(j=>{if(String(j.success)!=='true')throw 0;cart=[];save();$('#cart-msg').value='';close();toast('Đã gửi đơn! Châm Trà sẽ liên hệ bạn sớm.')})
+  .catch(()=>toast('Chưa gửi được, bạn thử lại hoặc nhắn Zalo giúp Châm Trà nhé'))
+  .finally(()=>{t.disabled=false;t.textContent='Gửi đơn ngay'});return}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#cart').classList.contains('on'))close()});
 draw();
