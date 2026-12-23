@@ -368,7 +368,7 @@ function openP(id){const c=C.find(x=>x.id===id);if(!c)return;
  pdb.innerHTML=`<div class="gal"><div class="main"><img src="${c.imgs[0][0]}.jpg" alt="${c.imgs[0][1]}"></div>
   ${c.imgs.length>1?`<div class="thumbs">${c.imgs.map((m,i)=>`<button data-src="${m[0]}" data-alt="${m[1]}" aria-current="${i===0}" aria-label="Ảnh ${i+1}"><img src="${m[0]}.jpg" alt=""></button>`).join('')}</div>`:''}</div>
  <div class="info"><h3 id="pd-h">${c.name}</h3>${c.en?`<div class="en">${c.en}</div>`:''}
-  ${c.desc?`<p>${c.desc}</p>`:''}<ul class="spec">${c.spec.map(s=>`<li>${s}</li>`).join('')}</ul>
+  <ul class="spec">${c.spec.map(s=>`<li>${s}</li>`).join('')}</ul>
   <div class="opts${c.long?' long':''}">${c.opts.map(o=>`<div class="opt"><div class="n">${o[0]}${o[1]?`<small>${o[1]}</small>`:''}</div><div class="p">${vnd(o[2])}</div></div>`).join('')}</div>
   ${c.long?`<div class="note">${c.opts.length} loại trà · cuộn để xem hết</div>`:''}
   <div class="pd-cta"><a class="btn" href="https://zalo.me/0969371022">Hỏi Zalo Trang Nguyễn</a><a class="btn gold" href="https://zalo.me/0377518082">Zalo Thúy Hiền</a></div>
