@@ -211,9 +211,14 @@ footer img{width:64px;background:#fffdf9;padding:6px;border-radius:6px}
 .cartbtn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .cartbtn b{position:absolute;top:-9px;left:10px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--gold);color:#3a1a05;font-size:11px;line-height:18px;text-align:center}
 .cartbtn b:empty{display:none}
-.opt .add{flex:none;margin-left:4px;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--rt);background:transparent;color:var(--rt);font-size:20px;line-height:1;cursor:pointer}
-.opt .add:hover{background:var(--red);border-color:var(--red);color:#fff}
-.opt .n{flex:1}.opt .p{flex:none}@media(max-width:600px){.opt{padding:10px 12px;gap:8px}.opt .p{font-size:14px}}
+.oq{flex:none;display:flex;align-items:center;border:1.5px solid var(--line);border-radius:99px;overflow:hidden;background:var(--card)}
+.oq button{width:30px;height:32px;border:0;background:none;color:var(--rt);font-size:18px;line-height:1;cursor:pointer}
+.oq button:hover{background:var(--soft)}
+.oq input,#cart .q input{width:38px;height:32px;border:0;padding:0;text-align:center;font:inherit;font-weight:600;background:none;color:var(--ink);-moz-appearance:textfield}
+.oq input::-webkit-inner-spin-button,.oq input::-webkit-outer-spin-button,#cart .q input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.oq.has{border-color:var(--rt)}
+#cart .acts .full{grid-column:1/-1}
+.opt .n{flex:1}.opt .p{flex:none}@media(max-width:600px){.opt{padding:10px 12px;gap:6px 8px;flex-wrap:wrap}.opt .n{flex:1 1 100%}.opt .p{font-size:15px;margin-right:auto}}
 #cart{position:fixed;inset:0;z-index:60;display:none}
 #cart.on{display:block}
 #cart .ov{position:absolute;inset:0;background:#2a0b0dcc;backdrop-filter:blur(3px)}
@@ -402,7 +407,7 @@ function openP(id){const c=C.find(x=>x.id===id);if(!c)return;
   ${c.imgs.length>1?`<div class="thumbs">${c.imgs.map((m,i)=>`<button data-src="${m[0]}" data-alt="${m[1]}" aria-current="${i===0}" aria-label="Ảnh ${i+1}"><img src="${m[0]}.jpg" alt=""></button>`).join('')}</div>`:''}</div>
  <div class="info"><h3 id="pd-h">${c.name}</h3>${c.en?`<div class="en">${c.en}</div>`:''}
   <ul class="spec">${c.spec.map(s=>`<li>${s}</li>`).join('')}</ul>
-  <div class="opts${c.long?' long':''}">${c.opts.map((o,i)=>`<div class="opt"><div class="n">${o[0]}${o[1]?`<small>${o[1]}</small>`:''}</div><div class="p">${vnd(o[2])}</div><button class="add" data-add="${c.id}|${i}" aria-label="Thêm ${o[0]} vào giỏ">+</button></div>`).join('')}</div>
+  <div class="opts${c.long?' long':''}">${c.opts.map((o,i)=>`<div class="opt"><div class="n">${o[0]}${o[1]?`<small>${o[1]}</small>`:''}</div><div class="p">${vnd(o[2])}</div><div class="oq"><button data-oq="${c.id}|${i}" data-v="-1" aria-label="Bớt">−</button><input class="oqi" data-oi="${c.id}|${i}" type="number" min="0" inputmode="numeric" value="0" aria-label="Số lượng ${o[0]}"><button data-oq="${c.id}|${i}" data-v="1" aria-label="Thêm">+</button></div></div>`).join('')}</div>
   ${c.long?`<div class="note">${c.opts.length} lựa chọn · cuộn để xem hết</div>`:''}
   <div class="pd-cta"><a class="btn" href="https://zalo.me/0969371022">Zalo Trang Nguyễn</a><a class="btn gold" href="https://zalo.me/0377518082">Zalo Thúy Hiền</a></div>
  </div>`;
@@ -511,8 +516,8 @@ start();
   <input id="cart-tel" placeholder="Số điện thoại" autocomplete="tel" inputmode="tel">
   <input id="cart-email" type="email" placeholder="Email (không bắt buộc)" autocomplete="email">
   <textarea id="cart-msg" placeholder="Ghi chú (khắc tên, ngày nhận, số lượng lớn...)"></textarea>
-  <div class="acts"><button class="btn" id="cart-zalo">Gửi đơn qua Zalo</button><button class="btn gold" id="cart-mail">Gửi đơn ngay</button></div>
-  <p class="nt">Gửi đơn ngay: đơn được gửi thẳng tới Châm Trà. Gửi qua Zalo: nội dung đơn được sao chép sẵn, bạn chỉ cần dán vào khung chat.</p>
+  <div class="acts"><button class="btn gold full" id="cart-mail">Gửi đơn ngay</button><button class="btn" data-zalo="0377518082">Zalo Thúy Hiền</button><button class="btn" data-zalo="0969371022">Zalo Trang Nguyễn</button></div>
+  <p class="nt">Gửi đơn ngay: đơn được gửi thẳng tới Châm Trà. Hoặc chọn Zalo: nội dung đơn được sao chép sẵn, bạn chỉ cần dán vào khung chat.</p>
  </div>
 </div></div>
 <div class="toast" id="toast" role="status"></div>
@@ -523,10 +528,19 @@ let cart=[];try{cart=JSON.parse(localStorage.getItem(K))||[]}catch(e){}
 const vnd=n=>n?n.toLocaleString('vi-VN')+'đ':'Báo giá sau';
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(cart))}catch(e){};draw()};
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)};
-function draw(){
+const fnd=(id,ix)=>{const o=window.CT_C.find(x=>x.id===id).opts[ix];return [o,cart.findIndex(i=>i.id===id&&i.opt===o[0]&&i.d===o[1])]};
+const getQ=(id,ix)=>{const [o,k]=fnd(id,ix);return k<0?0:cart[k].q};
+function setQ(id,ix,q){const c=window.CT_C.find(x=>x.id===id),[o,k]=fnd(id,ix);q=Math.max(0,Math.floor(+q||0));
+ if(k<0){if(q)cart.push({id,name:c.name,opt:o[0],d:o[1],p:o[2],q})}else if(q)cart[k].q=q;else cart.splice(k,1);save()}
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.dataset.oi){const [id,ix]=t.dataset.oi.split('|');setQ(id,+ix,t.value)}
+ if(t.dataset.ck){const k=+t.dataset.ck,q=Math.max(0,Math.floor(+t.value||0));if(q)cart[k].q=q;else cart.splice(k,1);save()}});
+function sync(){document.querySelectorAll('.oqi').forEach(x=>{if(x===document.activeElement)return;const [id,ix]=x.dataset.oi.split('|'),q=getQ(id,+ix);x.value=q;x.parentNode.classList.toggle('has',q>0)})}
+new MutationObserver(sync).observe(document.getElementById('pd-b'),{childList:true});
+function draw(){sync();
  const n=cart.reduce((a,i)=>a+i.q,0);$('#cart-n').textContent=n||'';
  $('#cart-ls').innerHTML=cart.length?cart.map((i,k)=>`<div class="it"><div class="nm">${i.name}<small>${i.opt}${i.d?' · '+i.d:''}</small></div><div class="pr">${vnd(i.p*i.q)}</div>
-  <div class="q"><button data-cq="${k}" data-v="-1" aria-label="Bớt">−</button><span>${i.q}</span><button data-cq="${k}" data-v="1" aria-label="Thêm">+</button></div><button class="rm" data-crm="${k}">Xóa</button></div>`).join('')
+  <div class="q"><button data-cq="${k}" data-v="-1" aria-label="Bớt">−</button><input type="number" min="0" inputmode="numeric" data-ck="${k}" value="${i.q}" aria-label="Số lượng"><button data-cq="${k}" data-v="1" aria-label="Thêm">+</button></div><button class="rm" data-crm="${k}">Xóa</button></div>`).join('')
   :'<div class="emp">Giỏ hàng đang trống.<br>Bấm nút + cạnh giá trong từng sản phẩm để thêm.</div>';
  $('#cart-ft').style.display=cart.length?'':'none';
  const tot=cart.reduce((a,i)=>a+i.p*i.q,0),q0=cart.some(i=>!i.p);
@@ -542,16 +556,14 @@ function text(){
 const open=()=>{$('#cart').classList.add('on');$('#cart').setAttribute('aria-hidden','false');document.body.style.overflow='hidden'};
 const close=()=>{$('#cart').classList.remove('on');$('#cart').setAttribute('aria-hidden','true');document.body.style.overflow=''};
 document.addEventListener('click',e=>{
- const t=e.target.closest('[data-add],[data-cq],[data-crm],[data-cclose],#cartbtn,#cart-zalo,#cart-mail');if(!t)return;
+ const t=e.target.closest('[data-oq],[data-cq],[data-crm],[data-cclose],#cartbtn,[data-zalo],#cart-mail');if(!t)return;
  if(t.id==='cartbtn'){const d=document.getElementById('pd');if(d&&d.open)d.close();open();return}
  if(t.hasAttribute('data-cclose')){close();return}
- if(t.dataset.add){const [id,ix]=t.dataset.add.split('|'),c=window.CT_C.find(x=>x.id===id),o=c.opts[+ix];
-  const f=cart.find(i=>i.id===id&&i.opt===o[0]&&i.d===o[1]);if(f)f.q++;else cart.push({id,name:c.name,opt:o[0],d:o[1],p:o[2],q:1});
-  save();toast('Đã thêm vào giỏ: '+o[0]);return}
+ if(t.dataset.oq){const [id,ix]=t.dataset.oq.split('|'),q=getQ(id,+ix)+(+t.dataset.v);if(q<0)return;setQ(id,+ix,q);if(+t.dataset.v>0)toast('Đã thêm vào giỏ');return}
  if(t.dataset.cq){const i=cart[+t.dataset.cq];i.q+=+t.dataset.v;if(i.q<1)cart.splice(+t.dataset.cq,1);save();return}
  if(t.dataset.crm){cart.splice(+t.dataset.crm,1);save();return}
  if(!$('#cart-tel').value.trim()){toast('Bạn điền số điện thoại giúp Châm Trà nhé');$('#cart-tel').focus();return}
- if(t.id==='cart-zalo'){const s=text();(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(()=>toast('Đã sao chép đơn, dán vào Zalo nhé')).catch(()=>{});window.open('https://zalo.me/0969371022','_blank');return}
+ if(t.dataset.zalo){const s=text();(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(()=>toast('Đã sao chép đơn, dán vào Zalo nhé')).catch(()=>{});window.open('https://zalo.me/'+t.dataset.zalo,'_blank');return}
  if(t.id==='cart-mail'){if(t.disabled)return;t.disabled=true;t.textContent='Đang gửi...';
   const em=$('#cart-email').value.trim(),body={_subject:'Đơn hàng Châm Trà - '+($('#cart-name').value.trim()||$('#cart-tel').value.trim()),_template:'box',_captcha:'false','Đơn hàng':text()};if(em)body._replyto=body.Email=em;
   fetch('https://formsubmit.co/ajax/chamtravn@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)})
