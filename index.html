@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" class="noshop">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -261,6 +261,8 @@ footer img{width:64px;background:#fffdf9;padding:6px;border-radius:6px}
 .lang button{border:0;background:none;color:var(--mute);font:inherit;font-size:13px;font-weight:600;padding:6px 10px;cursor:pointer;letter-spacing:.04em}
 .lang button[aria-pressed=true]{background:var(--red);color:#fff}
 @media(max-width:600px){.lang{order:1;margin-left:auto}header nav{order:2}}
+/* Tạm tắt bán hàng online (chờ đăng ký Bộ Công Thương). Bật lại: bỏ class="noshop" ở thẻ <html> */
+html.noshop .cartbtn,html.noshop .oq,html.noshop #cart,html.noshop .toast{display:none!important}
 </style>
 </head>
 <body>
